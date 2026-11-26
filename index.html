@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="AI 顶会录取率、投稿数量与最新投稿截止日期时间轴。">
+<meta name="description" content="AI 顶会录取率、投稿数量、投稿截止时间与会议举办时间。">
 <title>conference</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./styles.css?v=compact-charts">
-<script src="./app.js?v=compact-header" type="module"></script>
+<script src="./app.js?v=conference-starts" type="module"></script>
 </head>
 <body>
 <main class="wrap">
@@ -22,6 +22,10 @@
 <section class="deadline-panel chart-panel" aria-labelledby="deadline-title">
 <div class="chart-heading"><h2 id="deadline-title">投稿截止时间轴</h2></div>
 <div id="deadline-timeline" class="deadline-scroll" tabindex="0" role="region" aria-label="投稿截止日期时间轴，可横向滚动"></div>
+</section>
+<section class="deadline-panel chart-panel" aria-labelledby="conference-start-title">
+<div class="chart-heading"><h2 id="conference-start-title">会议举办时间轴</h2></div>
+<div id="conference-start-timeline" class="deadline-scroll" tabindex="0" role="region" aria-label="会议开始日期时间轴，可横向滚动"></div>
 </section>
 <details class="sources">
 <summary>数据与来源</summary>

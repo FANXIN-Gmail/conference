@@ -1,11 +1,11 @@
-import { renderDeadlineTimeline } from './timeline.mjs?v=sigir-20261119';
+import { renderTimeline } from './timeline.mjs?v=conference-starts';
 
 const $ = (id) => document.getElementById(id);
 const number = (n) => n.toLocaleString('en-US');
 const rate = (row) => 100 * row.accepted / row.submissions;
 const percent = (row) => `${rate(row).toFixed(1)}%`;
 const escape = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let dataset, deadlines, conferenceFilters, years, selected, focusYear;
+let dataset, deadlines, conferenceStarts, conferenceFilters, years, selected, focusYear;
 const tooltip = $('tooltip');
 
 function hideTooltip() { tooltip.hidden = true; }
@@ -87,17 +87,38 @@ function renderFilters() {
     renderCharts();
   }));
 }
-function renderCharts(){hideTooltip();renderChart('rate-chart','rate');renderChart('count-chart','submissions');renderDeadlines();}
-function renderDeadlines(){
-  if(deadlines)renderDeadlineTimeline(deadlines,selected);
+function renderCharts(){
+  hideTooltip();
+  renderChart('rate-chart','rate');
+  renderChart('count-chart','submissions');
+  renderDeadlines();
+  if (conferenceStarts) renderTimeline($('conference-start-timeline'), conferenceStarts, selected, {
+    label: '会议开始日期',
+    empty: '暂无已公布的会议开始日期',
+    formatDate: row => row.date,
+  });
 }
-async function loadDeadlines(){
-  try{
-    const response=await fetch('./data/deadlines.json?v=2', { cache: 'no-cache' });
-    if(!response.ok)throw new Error('无法读取截止日期');
-    deadlines=await response.json();
-    $('deadline-title').textContent = `投稿截止时间轴（${deadlines.edition} 届）`;
-  }catch(error){$('deadline-timeline').innerHTML='<p class="deadline-empty">截止日期暂时无法载入，请稍后刷新。</p>';console.error(error);}
+function renderDeadlines(){
+  if (!deadlines) return;
+  const now = Date.now();
+  renderTimeline($('deadline-timeline'), deadlines, selected, {
+    label: '会议全文投稿截止时间',
+    empty: '暂无已公布的全文截止时间',
+    formatDate: row => `${row.date} ${row.timeLabel}`,
+    isPast: row => Date.parse(row.deadlineAt) <= now,
+  });
+}
+async function loadTimeline(path, id, title){
+  try {
+    const response = await fetch(path, { cache: 'no-cache' });
+    if (!response.ok) throw new Error(`无法读取${title}`);
+    const data = await response.json();
+    $(`${id}-title`).textContent = `${title}（${data.edition} 届）`;
+    return data;
+  } catch (error) {
+    $(`${id}-timeline`).innerHTML = `<p class="deadline-empty">${title}暂时无法载入，请稍后刷新。</p>`;
+    console.error(error);
+  }
 }
 function selectYear(year){focusYear=year;renderCharts();}
 function filteredRows(){return dataset.records.filter(r=>($('table-conference').value==='all'||r.conference===$('table-conference').value)&&($('table-year').value==='all'||r.year===Number($('table-year').value))).sort((a,b)=>b.year-a.year||dataset.conferences.findIndex(c=>c.id===a.conference)-dataset.conferences.findIndex(c=>c.id===b.conference));}
@@ -120,19 +141,26 @@ function downloadCSV(){
 }
 async function init(){
   try{
-    const [response] = await Promise.all([
+    const [response, deadlineData, startData] = await Promise.all([
       fetch('./data/conferences.json', { cache: 'no-cache' }),
-      loadDeadlines(),
+      loadTimeline('./data/deadlines.json?v=2', 'deadline', '投稿截止时间轴'),
+      loadTimeline('./data/conference-starts.json', 'conference-start', '会议举办时间轴'),
     ]);
     if(!response.ok)throw new Error('无法读取数据文件');
+    deadlines = deadlineData;
+    conferenceStarts = startData;
     dataset=await response.json();
     years=[...new Set(dataset.records.map(r=>r.year))].sort((a,b)=>a-b);
     focusYear=years.at(-1);
     const statisticsIds = new Set(dataset.conferences.map(c => c.id));
-    const deadlineOnly = (deadlines?.records ?? [])
-      .filter(row => !statisticsIds.has(row.conference))
-      .map(row => ({ id: row.conference, color: '#247cba' }));
-    conferenceFilters = [...dataset.conferences, ...deadlineOnly];
+    const timelineIds = new Set([
+      ...(deadlines?.records ?? []).map(row => row.conference),
+      ...(conferenceStarts?.records ?? []).map(row => row.conference),
+    ]);
+    const timelineOnly = [...timelineIds]
+      .filter(id => !statisticsIds.has(id))
+      .map(id => ({ id, color: '#247cba' }));
+    conferenceFilters = [...dataset.conferences, ...timelineOnly];
     selected = new Set(conferenceFilters.map(c => c.id));
     $('updated').textContent=`核验于 ${dataset.updatedAt.replaceAll('-','.')}`;
     $('table-conference').insertAdjacentHTML('beforeend',dataset.conferences.map(c=>`<option value="${c.id}">${c.id}</option>`).join(''));

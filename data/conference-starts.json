@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "edition": 2027,
+  "updatedAt": "2026-11-26",
+  "records": [
+    {
+      "conference": "AAAI",
+      "date": "2027-02-16",
+      "source": "https://aaai.org/conference/aaai/aaai-27/"
+    },
+    {
+      "conference": "ICLR",
+      "date": "2027-04-26",
+      "source": "https://iclr.cc/Conferences/2027"
+    },
+    {
+      "conference": "WWW",
+      "date": "2027-05-10",
+      "source": "https://www2027.thewebconf.org/"
+    },
+    {
+      "conference": "CVPR",
+      "date": "2027-06-20",
+      "source": "https://cvpr.thecvf.com/Conferences/2027"
+    },
+    {
+      "conference": "SIGIR",
+      "date": "2027-07-19",
+      "source": "https://sigir2027.org/"
+    },
+    {
+      "conference": "ICML",
+      "date": "2027-07-31",
+      "source": "https://icml.cc/Conferences/2027"
+    },
+    {
+      "conference": "ACL",
+      "date": "2027-08-17",
+      "source": "https://2027.aclweb.org/"
+    },
+    {
+      "conference": "ICCV",
+      "date": "2027-10-02",
+      "source": "https://www.thecvf.com/?p=137"
+    }
+  ]
+}

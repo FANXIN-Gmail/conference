@@ -74,3 +74,20 @@ for (const row of deadlines.records) {
   assert.equal(row.deadlineAt.slice(0, 10), calendarDay.toISOString().slice(0, 10), key);
 }
 console.log(`Validated ${deadlineIds.size} full-paper deadlines for ${deadlines.edition}.`);
+
+const conferenceStarts = JSON.parse(readFileSync(path.join(root, 'data/conference-starts.json'), 'utf8'));
+assert.equal(conferenceStarts.schemaVersion, 1);
+assert.equal(conferenceStarts.edition, deadlines.edition, 'Timelines must cover the same conference edition');
+assert.match(conferenceStarts.updatedAt, /^\d{4}-\d{2}-\d{2}$/);
+const startIds = new Set();
+for (const row of conferenceStarts.records) {
+  const key = `${row.conference} ${conferenceStarts.edition}`;
+  assert.match(row.conference, /^[A-Za-z][A-Za-z0-9-]*$/, key);
+  assert(!startIds.has(row.conference), `Duplicate start date for ${key}`);
+  startIds.add(row.conference);
+  assert.equal(new URL(row.source).protocol, 'https:', key);
+  assert.match(row.date, /^\d{4}-\d{2}-\d{2}$/, key);
+  assert.equal(Number(row.date.slice(0, 4)), conferenceStarts.edition, key);
+  assert.equal(new Date(`${row.date}T00:00:00Z`).toISOString().slice(0, 10), row.date, key);
+}
+console.log(`Validated ${startIds.size} conference start dates for ${conferenceStarts.edition}.`);
