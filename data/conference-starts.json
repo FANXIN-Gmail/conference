@@ -1,47 +1,139 @@
 {
-  "schemaVersion": 1,
-  "edition": 2027,
+  "schemaVersion": 2,
   "updatedAt": "2026-11-26",
   "records": [
     {
+      "conference": "NeurIPS",
+      "edition": 2025,
+      "date": "2025-11-30",
+      "endDate": "2025-12-07",
+      "source": "https://neurips.cc/Conferences/2025/Visa"
+    },
+    {
       "conference": "AAAI",
+      "edition": 2026,
+      "date": "2026-01-20",
+      "endDate": "2026-01-27",
+      "source": "https://aaai.org/proceeding/aaai-40-2026/"
+    },
+    {
+      "conference": "ICLR",
+      "edition": 2026,
+      "date": "2026-04-23",
+      "endDate": "2026-04-27",
+      "source": "https://iclr.cc/Conferences/2026"
+    },
+    {
+      "conference": "CVPR",
+      "edition": 2026,
+      "date": "2026-06-03",
+      "endDate": "2026-06-07",
+      "source": "https://cvpr.thecvf.com/Conferences/2026/Dates"
+    },
+    {
+      "conference": "WWW",
+      "edition": 2026,
+      "date": "2026-06-29",
+      "endDate": "2026-07-03",
+      "source": "https://www2026.thewebconf.org/program"
+    },
+    {
+      "conference": "ACL",
+      "edition": 2026,
+      "date": "2026-07-02",
+      "endDate": "2026-07-07",
+      "source": "https://2026.aclweb.org/"
+    },
+    {
+      "conference": "ICML",
+      "edition": 2026,
+      "date": "2026-07-06",
+      "endDate": "2026-07-11",
+      "source": "https://icml.cc/Conferences/2026"
+    },
+    {
+      "conference": "SIGIR",
+      "edition": 2026,
+      "date": "2026-07-20",
+      "endDate": "2026-07-24",
+      "source": "https://sigir2026.org/en-AU"
+    },
+    {
+      "conference": "ECCV",
+      "edition": 2026,
+      "date": "2026-09-08",
+      "endDate": "2026-09-12",
+      "source": "https://eccv.ecva.net/Conferences/2026"
+    },
+    {
+      "conference": "EMNLP",
+      "edition": 2026,
+      "date": "2026-10-24",
+      "endDate": "2026-10-29",
+      "source": "https://2026.emnlp.org/"
+    },
+    {
+      "conference": "NeurIPS",
+      "edition": 2026,
+      "date": "2026-12-06",
+      "endDate": "2026-12-13",
+      "source": "https://neurips.cc/Conferences/2026"
+    },
+    {
+      "conference": "AAAI",
+      "edition": 2027,
       "date": "2027-02-16",
+      "endDate": "2027-02-23",
       "source": "https://aaai.org/conference/aaai/aaai-27/"
     },
     {
       "conference": "ICLR",
+      "edition": 2027,
       "date": "2027-04-26",
+      "endDate": "2027-04-30",
       "source": "https://iclr.cc/Conferences/2027"
     },
     {
       "conference": "WWW",
+      "edition": 2027,
       "date": "2027-05-10",
+      "endDate": "2027-05-14",
       "source": "https://www2027.thewebconf.org/"
     },
     {
       "conference": "CVPR",
+      "edition": 2027,
       "date": "2027-06-20",
+      "endDate": "2027-06-25",
       "source": "https://cvpr.thecvf.com/Conferences/2027"
     },
     {
       "conference": "SIGIR",
+      "edition": 2027,
       "date": "2027-07-19",
+      "endDate": "2027-07-24",
       "source": "https://sigir2027.org/"
     },
     {
       "conference": "ICML",
+      "edition": 2027,
       "date": "2027-07-31",
+      "endDate": "2027-08-06",
       "source": "https://icml.cc/Conferences/2027"
     },
     {
       "conference": "ACL",
+      "edition": 2027,
       "date": "2027-08-17",
+      "endDate": "2027-08-22",
       "source": "https://2027.aclweb.org/"
     },
     {
       "conference": "ICCV",
-      "date": "2027-10-02",
-      "source": "https://www.thecvf.com/?p=137"
+      "edition": 2027,
+      "date": "2027-10-03",
+      "endDate": "2027-10-07",
+      "source": "https://iccv.thecvf.com/Conferences/2027/Dates"
     }
   ]
 }

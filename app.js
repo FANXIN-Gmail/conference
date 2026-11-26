@@ -1,4 +1,4 @@
-import { renderTimeline } from './timeline.mjs?v=conference-starts';
+import { renderTimeline } from './timeline.mjs?v=today';
 
 const $ = (id) => document.getElementById(id);
 const number = (n) => n.toLocaleString('en-US');
@@ -91,29 +91,47 @@ function renderCharts(){
   hideTooltip();
   renderChart('rate-chart','rate');
   renderChart('count-chart','submissions');
-  renderDeadlines();
-  if (conferenceStarts) renderTimeline($('conference-start-timeline'), conferenceStarts, selected, {
-    label: '会议开始日期',
-    empty: '暂无已公布的会议开始日期',
-    formatDate: row => row.date,
-  });
+  renderTimelines();
 }
-function renderDeadlines(){
-  if (!deadlines) return;
-  const now = Date.now();
-  renderTimeline($('deadline-timeline'), deadlines, selected, {
-    label: '会议全文投稿截止时间',
-    empty: '暂无已公布的全文截止时间',
-    formatDate: row => `${row.date} ${row.timeLabel}`,
-    isPast: row => Date.parse(row.deadlineAt) <= now,
-  });
+function renderTimelines(now = new Date()){
+  const today = new Intl.DateTimeFormat('sv-SE').format(now);
+  if (deadlines) {
+    const recent = now.getTime() - 90 * 24 * 60 * 60 * 1000;
+    const rows = deadlines.records.filter(row => Date.parse(row.deadlineAt) >= recent)
+      .map(row => ({ ...row, edition: deadlines.edition }));
+    renderTimeline($('deadline-timeline'), rows, selected, {
+      today,
+      label: `${deadlines.edition} 届会议全文投稿截止时间`,
+      empty: '近期暂无全文截止日期',
+      formatDate: row => `${row.date} ${row.timeLabel}`,
+      getStatus: row => Date.parse(row.deadlineAt) <= now.getTime()
+        ? ['closed', '已截止']
+        : ['upcoming', '即将截止'],
+    });
+  }
+  if (conferenceStarts) {
+    const earliest = `${now.getFullYear() - 1}${today.slice(4)}`;
+    const latest = `${now.getFullYear() + 1}${today.slice(4)}`;
+    const rows = conferenceStarts.records.filter(row => row.date >= earliest && row.date <= latest);
+    renderTimeline($('conference-start-timeline'), rows, selected, {
+      today,
+      label: '近期会议开始日期',
+      empty: '近期暂无已公布的会议开始日期',
+      formatDate: row => row.date,
+      getStatus: row => {
+        if (row.date > today) return ['upcoming', '即将举办'];
+        if (row.endDate >= today) return ['ongoing', '举办中'];
+        return ['closed', '已举办'];
+      },
+    });
+  }
 }
 async function loadTimeline(path, id, title){
   try {
     const response = await fetch(path, { cache: 'no-cache' });
     if (!response.ok) throw new Error(`无法读取${title}`);
     const data = await response.json();
-    $(`${id}-title`).textContent = `${title}（${data.edition} 届）`;
+    if (data.edition) $(`${id}-title`).textContent = `${title}（${data.edition} 届）`;
     return data;
   } catch (error) {
     $(`${id}-timeline`).innerHTML = `<p class="deadline-empty">${title}暂时无法载入，请稍后刷新。</p>`;
@@ -172,9 +190,10 @@ async function init(){
     document.addEventListener('keydown',event=>{if(event.key==='Escape')hideTooltip();});
     window.addEventListener('scroll',hideTooltip,{passive:true});
     window.addEventListener('resize',()=>requestAnimationFrame(renderCharts));
-    renderFilters();renderCharts();renderTable();
+    renderFilters();renderTable();
     $('loading').hidden=true;$('dashboard').hidden=false;
-    if (deadlines) setInterval(renderDeadlines, 60000);
+    renderCharts();
+    if (deadlines || conferenceStarts) setInterval(renderTimelines, 60000);
   }catch(error){$('loading').innerHTML='数据暂时无法载入。请刷新页面，或前往 <a href="https://github.com/FANXIN-Gmail/conference/tree/main/data">GitHub 查看原始数据 ↗</a>。';console.error(error);}
 }
 init();

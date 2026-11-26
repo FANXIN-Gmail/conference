@@ -6,8 +6,8 @@
 <meta name="description" content="AI 顶会录取率、投稿数量、投稿截止时间与会议举办时间。">
 <title>conference</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./styles.css?v=compact-charts">
-<script src="./app.js?v=conference-starts" type="module"></script>
+<link rel="stylesheet" href="./styles.css?v=timeline-status">
+<script src="./app.js?v=timeline-status" type="module"></script>
 </head>
 <body>
 <main class="wrap">
@@ -20,11 +20,17 @@
 <section class="chart-panel" aria-labelledby="count-title"><div class="chart-heading"><h2 id="count-title">投稿数量</h2><span>单位：篇</span></div><div id="count-chart" class="chart-container"></div></section>
 </div>
 <section class="deadline-panel chart-panel" aria-labelledby="deadline-title">
-<div class="chart-heading"><h2 id="deadline-title">投稿截止时间轴</h2></div>
+<div class="chart-heading timeline-heading">
+<h2 id="deadline-title">投稿截止时间轴</h2>
+<div class="timeline-legend"><span class="timeline-closed">已截止</span><span class="timeline-upcoming">即将截止</span></div>
+</div>
 <div id="deadline-timeline" class="deadline-scroll" tabindex="0" role="region" aria-label="投稿截止日期时间轴，可横向滚动"></div>
 </section>
 <section class="deadline-panel chart-panel" aria-labelledby="conference-start-title">
-<div class="chart-heading"><h2 id="conference-start-title">会议举办时间轴</h2></div>
+<div class="chart-heading timeline-heading">
+<h2 id="conference-start-title">会议举办时间轴</h2>
+<div class="timeline-legend"><span class="timeline-closed">已举办</span><span class="timeline-ongoing">举办中</span><span class="timeline-upcoming">即将举办</span></div>
+</div>
 <div id="conference-start-timeline" class="deadline-scroll" tabindex="0" role="region" aria-label="会议开始日期时间轴，可横向滚动"></div>
 </section>
 <details class="sources">
