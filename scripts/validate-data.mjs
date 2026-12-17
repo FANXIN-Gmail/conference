@@ -50,18 +50,18 @@ for(const file of ['index.html','styles.css','app.js','timeline.mjs','favicon.sv
 console.log(`Validated ${data.records.length} records, ${ids.size} conferences, ${data.window.start}–${data.window.end}. CSV is consistent.`);
 
 const deadlines=JSON.parse(readFileSync(path.join(root,'data/deadlines.json'),'utf8'));
-assert.equal(deadlines.schemaVersion, 2);
-assert(Number.isInteger(deadlines.edition), 'Expected a single conference edition');
+assert.equal(deadlines.schemaVersion, 3);
 assert.match(deadlines.updatedAt, /^\d{4}-\d{2}-\d{2}$/);
 const deadlineIds = new Set();
 for (const row of deadlines.records) {
-  const key = `${row.conference} ${deadlines.edition}`;
+  const key = `${row.conference} ${row.edition}`;
+  assert(Number.isInteger(row.edition), key);
   assert.match(row.conference, /^[A-Za-z][A-Za-z0-9-]*$/, key);
-  assert(!deadlineIds.has(row.conference), `Duplicate deadline for ${key}`);
-  deadlineIds.add(row.conference);
+  assert(!deadlineIds.has(key), `Duplicate deadline for ${key}`);
+  deadlineIds.add(key);
   assert.equal(new URL(row.source).protocol, 'https:', key);
   assert.match(row.date, /^\d{4}-\d{2}-\d{2}$/);
-  assert([deadlines.edition - 1, deadlines.edition].includes(Number(row.date.slice(0, 4))), key);
+  assert([row.edition - 1, row.edition].includes(Number(row.date.slice(0, 4))), key);
   assert.match(row.deadlineAt, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/);
   assert(Number.isFinite(Date.parse(row.deadlineAt)), `Invalid deadline ${key}`);
   assert(row.timeLabel.length > 0, key);
@@ -73,7 +73,7 @@ for (const row of deadlines.records) {
   }
   assert.equal(row.deadlineAt.slice(0, 10), calendarDay.toISOString().slice(0, 10), key);
 }
-console.log(`Validated ${deadlineIds.size} full-paper deadlines for ${deadlines.edition}.`);
+console.log(`Validated ${deadlineIds.size} full-paper deadlines.`);
 
 const conferenceStarts = JSON.parse(readFileSync(path.join(root, 'data/conference-starts.json'), 'utf8'));
 assert.equal(conferenceStarts.schemaVersion, 2);

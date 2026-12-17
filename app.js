@@ -1,4 +1,4 @@
-import { renderTimeline } from './timeline.mjs?v=today';
+import { deadlineWindow, renderTimeline } from './timeline.mjs?v=rolling-deadlines';
 
 const $ = (id) => document.getElementById(id);
 const number = (n) => n.toLocaleString('en-US');
@@ -96,17 +96,13 @@ function renderCharts(){
 function renderTimelines(now = new Date()){
   const today = new Intl.DateTimeFormat('sv-SE').format(now);
   if (deadlines) {
-    const recent = now.getTime() - 90 * 24 * 60 * 60 * 1000;
-    const rows = deadlines.records.filter(row => Date.parse(row.deadlineAt) >= recent)
-      .map(row => ({ ...row, edition: deadlines.edition }));
+    const { rows, endDate } = deadlineWindow(deadlines.records, today, now);
     renderTimeline($('deadline-timeline'), rows, selected, {
-      today,
-      label: `${deadlines.edition} 届会议全文投稿截止时间`,
-      empty: '近期暂无全文截止日期',
+      today, endDate,
+      label: `全文投稿截止日期，${today} 至 ${endDate}`,
+      empty: '所选会议未来半年暂无已公布的全文截止日期',
       formatDate: row => `${row.date} ${row.timeLabel}`,
-      getStatus: row => Date.parse(row.deadlineAt) <= now.getTime()
-        ? ['closed', '已截止']
-        : ['upcoming', '即将截止'],
+      getStatus: () => ['upcoming', '未截止'],
     });
   }
   if (conferenceStarts) {
@@ -130,9 +126,7 @@ async function loadTimeline(path, id, title){
   try {
     const response = await fetch(path, { cache: 'no-cache' });
     if (!response.ok) throw new Error(`无法读取${title}`);
-    const data = await response.json();
-    if (data.edition) $(`${id}-title`).textContent = `${title}（${data.edition} 届）`;
-    return data;
+    return await response.json();
   } catch (error) {
     $(`${id}-timeline`).innerHTML = `<p class="deadline-empty">${title}暂时无法载入，请稍后刷新。</p>`;
     console.error(error);
@@ -161,7 +155,7 @@ async function init(){
   try{
     const [response, deadlineData, startData] = await Promise.all([
       fetch('./data/conferences.json', { cache: 'no-cache' }),
-      loadTimeline('./data/deadlines.json?v=2', 'deadline', '投稿截止时间轴'),
+      loadTimeline('./data/deadlines.json?v=3', 'deadline', '投稿截止时间轴'),
       loadTimeline('./data/conference-starts.json', 'conference-start', '会议举办时间轴'),
     ]);
     if(!response.ok)throw new Error('无法读取数据文件');

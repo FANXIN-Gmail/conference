@@ -1,10 +1,10 @@
 {
-  "schemaVersion": 2,
-  "edition": 2027,
-  "updatedAt": "2026-11-19",
+  "schemaVersion": 3,
+  "updatedAt": "2026-12-17",
   "records": [
     {
       "conference": "AAAI",
+      "edition": 2027,
       "date": "2026-07-28",
       "deadlineAt": "2026-07-28T23:59:00-12:00",
       "timeLabel": "23:59 AoE",
@@ -12,6 +12,7 @@
     },
     {
       "conference": "ICLR",
+      "edition": 2027,
       "date": "2026-09-25",
       "deadlineAt": "2026-09-25T23:59:59-12:00",
       "timeLabel": "23:59:59 AoE",
@@ -19,6 +20,7 @@
     },
     {
       "conference": "WWW",
+      "edition": 2027,
       "date": "2026-10-25",
       "deadlineAt": "2026-10-26T00:00:00-12:00",
       "timeLabel": "AoE 日终",
@@ -26,6 +28,7 @@
     },
     {
       "conference": "CVPR",
+      "edition": 2027,
       "date": "2026-11-16",
       "deadlineAt": "2026-11-16T23:59:00-12:00",
       "timeLabel": "23:59 AoE",
@@ -33,6 +36,7 @@
     },
     {
       "conference": "ACL",
+      "edition": 2027,
       "date": "2027-01-04",
       "deadlineAt": "2027-01-04T23:59:00-12:00",
       "timeLabel": "23:59 AoE",
@@ -40,6 +44,7 @@
     },
     {
       "conference": "SIGIR",
+      "edition": 2027,
       "date": "2027-01-21",
       "deadlineAt": "2027-01-22T00:00:00-12:00",
       "timeLabel": "AoE 日终",
@@ -47,8 +52,9 @@
     },
     {
       "conference": "ICML",
+      "edition": 2027,
       "date": "2027-01-22",
-      "deadlineAt": "2027-01-22T23:59:00-12:00",
+      "deadlineAt": "2027-01-22T23:59:59-12:00",
       "timeLabel": "23:59 AoE",
       "source": "https://icml.cc/Conferences/2027/CallForPapers"
     }
