@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-11-26",
+  "updatedAt": "2026-12-26",
   "records": [
     {
       "conference": "NeurIPS",
@@ -104,7 +104,7 @@
       "conference": "CVPR",
       "edition": 2027,
       "date": "2027-06-20",
-      "endDate": "2027-06-25",
+      "endDate": "2027-06-24",
       "source": "https://cvpr.thecvf.com/Conferences/2027"
     },
     {
@@ -134,6 +134,13 @@
       "date": "2027-10-03",
       "endDate": "2027-10-07",
       "source": "https://iccv.thecvf.com/Conferences/2027/Dates"
+    },
+    {
+      "conference": "EMNLP",
+      "edition": 2027,
+      "date": "2027-11-02",
+      "endDate": "2027-11-07",
+      "source": "https://2027.emnlp.org/"
     }
   ]
 }

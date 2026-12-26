@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-18",
+  "updatedAt": "2026-12-26",
   "window": {
     "start": 2021,
-    "end": 2026
+    "end": 2027,
+    "pending": ["ACL", "EMNLP", "ICLR", "ICML", "NeurIPS", "WWW", "CVPR", "ICCV"]
   },
   "rateMethod": "accepted / submissions * 100; submissions is the source-specific denominator, not necessarily all initial submissions.",
   "conferences": [
@@ -68,7 +69,8 @@
       "eventYears": [
         2021,
         2023,
-        2025
+        2025,
+        2027
       ],
       "ranking": {
         "rank": "A*",
@@ -742,13 +744,23 @@
     {
       "conference": "NeurIPS",
       "year": 2026,
-      "accepted": 7900,
+      "accepted": 7899,
       "submissions": 30709,
       "reportedRate": 25.7,
       "scope": "Main Research Track",
-      "note": "2026-09-25 KAIST AMI Lab公告与2026-09-28维也纳大学参会报道一致：主轨30709有效/分配评审论文、7900推荐录取，25.7%。截至2026-10-20录取结果已公布但尚未取得组织方精确总量统计，标记参会机构报道核验，后续正式统计复核。不含Position、Evaluations & Datasets、Journal与Workshop轨。",
-      "displayNote": "录取结果已公布，机构报道核验；待组织方正式统计复核。",
+      "note": "2026-12-04 程序主席回顾与官方 Fact Sheet 均列出主轨 30,709 篇有效投稿，最终议程收录 7,899 篇（7,495 篇 poster、292 篇 spotlight、112 篇 oral），占 25.7%。早期机构报道的 7,900 篇为推荐录取数。仅计主轨，排除 Evaluations & Datasets、Position 等独立轨道。",
+      "displayNote": "主轨有效投稿 30,709 篇，最终议程收录 7,899 篇。早期报道的推荐录取数为 7,900 篇。",
       "sources": [
+        {
+          "title": "NeurIPS 程序主席主轨回顾",
+          "url": "https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/",
+          "kind": "official"
+        },
+        {
+          "title": "NeurIPS 官方 Fact Sheet",
+          "url": "https://media.neurips.cc/Conferences/NeurIPS2026/press/NeurIPS2026-Fact_Sheet.pdf#page=2",
+          "kind": "official"
+        },
         {
           "title": "维也纳大学参会研究组报告",
           "url": "https://dm.cs.univie.ac.at/news/story/four-papers-accepted-at-neurips-2026",
@@ -760,7 +772,30 @@
           "kind": "institution"
         }
       ],
-      "verifiedAt": "2026-10-20"
+      "verifiedAt": "2026-12-26"
+    },
+    {
+      "conference": "AAAI",
+      "year": 2027,
+      "accepted": 5545,
+      "submissions": 42024,
+      "reportedRate": 13.2,
+      "scope": "Main Technical Track",
+      "note": "亚琛工业大学与华中科技大学的参会团队均报告主技术轨投稿 42,024 篇，录取 5,545 篇，录取率 13.2%。采用录取通知阶段的机构报道，不含特别赛道，最终出版数量可能不同。",
+      "displayNote": "主技术轨录取 5,545 篇。两所参会高校的报道一致，最终出版数量可能不同。",
+      "sources": [
+        {
+          "title": "亚琛工业大学参会报告",
+          "url": "https://moves.rwth-aachen.de/news/2026-12-01-paper-accepted-at-aaai-27/",
+          "kind": "institution"
+        },
+        {
+          "title": "华中科技大学参会报告",
+          "url": "https://grid.hust.edu.cn/info/1053/3088.htm",
+          "kind": "institution"
+        }
+      ],
+      "verifiedAt": "2026-12-26"
     },
     {
       "conference": "WWW",

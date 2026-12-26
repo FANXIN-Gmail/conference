@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 3,
-  "updatedAt": "2026-12-17",
+  "schemaVersion": 4,
+  "updatedAt": "2026-12-26",
   "records": [
     {
       "conference": "AAAI",
@@ -57,6 +57,22 @@
       "deadlineAt": "2027-01-22T23:59:59-12:00",
       "timeLabel": "23:59 AoE",
       "source": "https://icml.cc/Conferences/2027/CallForPapers"
+    },
+    {
+      "conference": "ICCV",
+      "edition": 2027,
+      "date": "2027-03-11",
+      "deadlineAt": "2027-03-11T23:59:59-12:00",
+      "timeLabel": "23:59:59 AoE",
+      "source": "https://iccv.thecvf.com/Conferences/2027/Dates"
+    },
+    {
+      "conference": "EMNLP",
+      "edition": 2027,
+      "date": "2027-04-05",
+      "deadlineAt": null,
+      "timeLabel": "时刻未公布",
+      "source": "https://2027.emnlp.org/#important-dates"
     }
   ]
 }

@@ -9,8 +9,11 @@ export function deadlineWindow(records, today, now) {
   const end = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + 7, 0));
   end.setUTCDate(Math.min(start.getUTCDate(), end.getUTCDate()));
   const endDate = end.toISOString().slice(0, 10);
-  // An AoE deadline can still be open after local midnight.
-  const rows = records.filter(row => Date.parse(row.deadlineAt) > now.getTime() && row.date <= endDate);
+  // Only use the local calendar day when the organizer has not specified a time.
+  // An explicit AoE deadline can still be open after local midnight.
+  const rows = records.filter(row => row.date <= endDate && (
+    row.deadlineAt === null ? row.date >= today : Date.parse(row.deadlineAt) > now.getTime()
+  ));
   return { rows, endDate };
 }
 

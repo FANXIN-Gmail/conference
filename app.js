@@ -1,4 +1,4 @@
-import { deadlineWindow, renderTimeline } from './timeline.mjs?v=rolling-deadlines';
+import { deadlineWindow, renderTimeline } from './timeline.mjs?v=date-only';
 
 const $ = (id) => document.getElementById(id);
 const number = (n) => n.toLocaleString('en-US');
@@ -23,7 +23,7 @@ function renderChart(id, metric) {
   const isRate = metric === 'rate';
   const compact = innerWidth <= 740;
   const W = compact ? 340 : 560, H = compact ? 300 : 320;
-  const left = compact ? 38 : 43, right = compact ? 113 : 125, top = 20, bottom = 39;
+  const left = 50, right = compact ? 113 : 125, top = 20, bottom = 39;
   const plotW = W - left - right, plotH = H - top - bottom;
   const allValues = dataset.records.map(r => isRate ? rate(r) : r.submissions);
   const step = isRate ? 10 : (Math.max(...allValues) > 10000 ? 5000 : 1000);
@@ -35,7 +35,11 @@ function renderChart(id, metric) {
   for (let v = 0; v <= max; v += step) {
     parts.push(`<line x1="${left}" y1="${y(v)}" x2="${W-right}" y2="${y(v)}" stroke="#e7ecf1" stroke-dasharray="3 4"/><text class="axis-label" x="${left-10}" y="${y(v)+4}" text-anchor="end">${isRate ? `${v}%` : number(v)}</text>`);
   }
-  years.forEach(year => parts.push(`<text class="axis-label" x="${x(year)}" y="${H-13}" text-anchor="middle" ${year === focusYear ? 'style="fill:#142537;font-weight:600"' : ''}>${year}</text>`));
+  const shortYear = year => `’${String(year).slice(-2)}`;
+  years.forEach(year => {
+    const tick = compact && year !== years[0] && year !== years.at(-1) ? shortYear(year) : year;
+    parts.push(`<text class="axis-label" x="${x(year)}" y="${H-13}" text-anchor="middle" ${year === focusYear ? 'style="fill:#142537;font-weight:600"' : ''}>${tick}</text>`);
+  });
   const labels = [];
   const selectedSeries = dataset.conferences.filter(c => selected.has(c.id));
   selectedSeries.forEach(c => {
@@ -49,16 +53,19 @@ function renderChart(id, metric) {
     const last = rows.at(-1);
     if (last) labels.push({c, row:last, actualX:x(last.year), actual:y(isRate ? rate(last) : last.submissions)});
   });
-  // Label spacing avoids collisions even when several conference rates are close.
+  // Balance the spacing in both directions so crowded labels stay near the data.
+  const labelX = W - right + (compact ? 15 : 25);
   labels.sort((a,b)=>a.actual-b.actual);
   labels.forEach((l,i)=>l.labelY=Math.max(l.actual,i ? labels[i-1].labelY+19 : top+3));
-  if (labels.length && labels.at(-1).labelY > H-bottom) {
-    labels.at(-1).labelY = H-bottom;
-    for(let i=labels.length-2;i>=0;i--) labels[i].labelY=Math.min(labels[i].labelY,labels[i+1].labelY-19);
+  let limit = H - bottom;
+  for (let i = labels.length - 1; i >= 0; i--) {
+    const l = labels[i];
+    l.labelY = Math.min(limit, (l.labelY + Math.min(l.actual, limit)) / 2);
+    limit = l.labelY - 19;
   }
   labels.forEach(l=>{
-    const label = `${l.c.id}${l.row.year < years.at(-1) ? ` ’${String(l.row.year).slice(-2)}` : ''}`;
-    parts.push(`<path d="M ${l.actualX+5} ${l.actual} L ${W-right+17} ${l.labelY} L ${W-right+21} ${l.labelY}" fill="none" stroke="${l.c.color}" stroke-width=".8" opacity=".6"/><text class="series-label" x="${W-right+25}" y="${l.labelY+3}" fill="${l.c.color}">${label} ${isRate ? percent(l.row) : number(l.row.submissions)}</text>`);
+    const label = `${l.c.id} ${shortYear(l.row.year)}`;
+    parts.push(`<path d="M ${l.actualX+5} ${l.actual} L ${labelX-8} ${l.labelY} L ${labelX-4} ${l.labelY}" fill="none" stroke="${l.c.color}" stroke-width=".8" opacity=".6"/><text class="series-label" x="${labelX}" y="${l.labelY+3}" fill="${l.c.color}">${label} ${isRate ? percent(l.row) : number(l.row.submissions)}</text>`);
   });
   if (!selectedSeries.length) {
     const message = selected.size ? '所选会议暂无统计数据' : '请选择至少一个会议';
@@ -102,7 +109,7 @@ function renderTimelines(now = new Date()){
       label: `全文投稿截止日期，${today} 至 ${endDate}`,
       empty: '所选会议未来半年暂无已公布的全文截止日期',
       formatDate: row => `${row.date} ${row.timeLabel}`,
-      getStatus: () => ['upcoming', '未截止'],
+      getStatus: row => ['upcoming', row.deadlineAt === null ? '请查阅官网' : '未截止'],
     });
   }
   if (conferenceStarts) {
@@ -155,7 +162,7 @@ async function init(){
   try{
     const [response, deadlineData, startData] = await Promise.all([
       fetch('./data/conferences.json', { cache: 'no-cache' }),
-      loadTimeline('./data/deadlines.json?v=3', 'deadline', '投稿截止时间轴'),
+      loadTimeline('./data/deadlines.json?v=4', 'deadline', '投稿截止时间轴'),
       loadTimeline('./data/conference-starts.json', 'conference-start', '会议举办时间轴'),
     ]);
     if(!response.ok)throw new Error('无法读取数据文件');

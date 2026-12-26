@@ -2,7 +2,7 @@
 
 [查看网站 →](https://fanxin-gmail.github.io/conference/)
 
-AI 顶会数据观察：ACL、EMNLP、AAAI、ICLR、ICML、NeurIPS、WWW、CVPR、ICCV、ECCV，2021–2026 年录取率与投稿数量。
+跟踪 ACL、EMNLP、AAAI、ICLR、ICML、NeurIPS、WWW、CVPR、ICCV、ECCV 在 2021–2027 年的录取率与投稿数量。时间轴另含 SIGIR。
 
 CV 领域纳入的三个会议均为 ICORE2026 A*：[CVPR](https://portal.core.edu.au/conf-ranks/604/)、[ICCV](https://portal.core.edu.au/conf-ranks/638/)、[ECCV](https://portal.core.edu.au/conf-ranks/479/)。
 
@@ -11,13 +11,13 @@ CV 领域纳入的三个会议均为 ICORE2026 A*：[CVPR](https://portal.core.e
 - 两张交互趋势图，逐年标记录取率与投稿论文数量，可独立显示 / 隐藏会议，也可一键全选或取消全选。
 - 投稿截止时间轴从今天起显示未来六个月内已公布、尚未截止的主会全文投稿日期。每个节点标注会议届次，筛选会议时横轴范围保持不变。
 - 会议举办时间轴展示今天前后各一年的官方会期，每场会议只标记首日。两条时间轴都标出今天，共用会议筛选，点击节点可查看官方来源。
-- 数据与来源默认折叠；展开后可按会议与年份筛选 54 条原始记录，每条含来源、核验日期和统计范围。
+- 数据与来源默认折叠，展开后可按会议与年份筛选 55 条原始记录，每条含来源、核验日期和统计范围。
 - 下载 CSV（遵循表格当前筛选）；仓库同时提供完整 JSON。
 - 适配手机；数据点支持键盘 Tab / Enter / Space 操作。
 
 ## 统计方法
 
-保留 2021–2025 五年历史数据，并补入截至 2026-11-18 核验的 2026 年数据。2026 年尚未全部举办，部分数字来自录取决定公告或参会机构报道，不代表最终出版篇数。
+2021–2026 年的统计已收齐。2027 年目前仅收录 AAAI，每条曲线末端标注该会议最新数据所属年份。部分数字来自录取决定公告或参会机构报道，最终出版篇数可能不同。
 
 ICCV 在 2021、2023、2025 年举办，ECCV 在 2022、2024、2026 年举办；其他年份没有数据点，不填零，也不补造年度记录。隔年举办的相邻两届用线连接；ICCV 最新点标注 `’25`，引线从实际 2025 年位置起画。[CVF 举办周期说明](https://www.thecvf.com/?page_id=529)。
 
@@ -51,15 +51,20 @@ ICCV 在 2021、2023、2025 年举办，ECCV 在 2022、2024、2026 年举办；
 - **AAAI**：4167 主技术轨录取，采用 Paderborn / HNI 2026-01-19 参会报告；官方开幕报告仅给约17.5%，无精确计数。
 - **ICLR**：5355 录取，采用程序主席 2026-03-31 官方回顾；后续 fact sheet 的5357为另一统计快照。
 - **ICML**：6352 研究论文录取，采用官方录取结果公告，该公告将 Position 轨单独列出。后续官方 fact sheet 记载6552，原因未明确，不能推断为跨轨道合计；本项目保留通知时的决定快照。
-- **NeurIPS**：7900 主轨录取，维也纳大学与 KAIST 9月参会报道一致；标为机构报道核验，待组织方正式报告复核。
+- **NeurIPS** 采用[程序主席回顾](https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/)与[官方统计表](https://media.neurips.cc/Conferences/NeurIPS2026/press/NeurIPS2026-Fact_Sheet.pdf#page=2)确认的主轨最终议程数据。有效投稿 30,709 篇，收录 7,899 篇，录取率 25.7%。早期机构报道的推荐录取数为 7,900 篇。
 
-数据最近更新：**2026-11-18**（本次更新 EMNLP 2026 正式统计；逐条核验日期以 JSON 为准）。完整来源逐条保存在 [data/conferences.json](data/conferences.json)。
+### 2027 年来源说明
+
+- **AAAI** 主技术轨投稿 42,024 篇，录取 5,545 篇，录取率 13.2%。[亚琛工业大学](https://moves.rwth-aachen.de/news/2026-12-01-paper-accepted-at-aaai-27/)与[华中科技大学](https://grid.hust.edu.cn/info/1053/3088.htm)的参会报道一致，页面标为机构报道。
+- **ICLR** 的[参会团队报道](https://cida.uos.ac.kr/2026/12/17/ICLR-2027-TTFS-Transformer-conversion-accepted.html)仅给出约 45,000 篇投稿和约 24% 的录取率。等核实同一统计口径下的确切投稿数和录取数后再收录。
+
+最近一次更新为 **2026-12-26**。逐条核验日期和来源见 [data/conferences.json](data/conferences.json)。
 
 ## 更新数据
 
 1. 修改 `data/conferences.json`。每条保留 `conference`、`year`、`accepted`、`submissions`、`reportedRate`、`scope`、`note`、`sources`、`verifiedAt`。
 2. 优先使用官方程序主席报告、统计表、新闻稿；需要机构报道或原始通知存档时，分别标记 `institution` 或 `archive`，并说明证据的限制。`official` 不能用于普通汇总站。
-3. 将核验日期更新到对应记录；同时更新顶层 `updatedAt`。新增会议时增加 `conferences` 元信息；隔年会议须提供 `eventYears`，仅列窗口内实际举办年份。扩大 `window` 时补齐年度会议与实际举办的隔年会议，不给未举办年份填零。
+3. 更新对应记录的核验日期及顶层 `updatedAt`。新增会议时增加 `conferences` 元信息。隔年会议用 `eventYears` 列出窗口内的举办年份。只有窗口最后一年可以暂缺数据，在 `window.pending` 中列出当年举办但统计尚待核实的会议，补入数据时同步移除对应会议名。未举办的年份留空。
 4. 运行 `node scripts/validate-data.mjs --write-csv` 生成可独立下载的 CSV，再运行 `node scripts/validate-data.mjs` 验证。检查 `node --check app.js`。
 5. 提交并推送到 `main`。GitHub Pages 从 `main` 根目录自动发布，GitHub Actions 验证数据完整性、唯一性、来源字段及 CSV 一致性。
 
@@ -69,13 +74,13 @@ ICCV 在 2021、2023、2025 年举办，ECCV 在 2022、2024、2026 年举办；
 
 [data/deadlines.json](data/deadlines.json) 按会议名和届次（`edition`）逐条维护，可同时收录多届。按官网公布的主会或主研究轨全文截止时间添加记录。ACL 和 EMNLP 采用最后一个符合该届资格的 ARR 全文投稿截止时间，WWW 采用主研究轨长文截止时间。待公布或该届未举办的会议直接省略。
 
-每条记录保留会议名、官方日历日期、带 UTC 偏移的截止时刻、原始时区显示和官网链接。官网只给出 AoE 日终时，显示原日期及「AoE 日终」，以次日 00:00 AoE 作为关闭边界。更新时核对官网，修改 `updatedAt` 并运行 `node scripts/validate-data.mjs`。
+每条记录保留会议名、官方日历日期、截止时刻、原始时区和官网链接。官网只给出 AoE 日终时，显示原日期及「AoE 日终」，以次日 00:00 AoE 作为关闭边界。官网仅公布日期时，将 `deadlineAt` 设为 `null`，显示「时刻未公布」，保留至浏览器当地的该日期结束。例如 [EMNLP 2027](https://2027.emnlp.org/#important-dates) 已公布 ARR 投稿日期为 4 月 5 日，具体时刻待确认。更新时核对官网，修改 `updatedAt` 并运行 `node scripts/validate-data.mjs`。
 
 以浏览器当地的今天为起点，截止日期最晚可到六个月后的同日（含当天），目标月份没有该日时取月末。页面每分钟按官网截止时刻移除已截止的节点。若本地已跨日而 AoE 尚未截止，节点保留在今天的位置，仍显示官网日期及原时区。
 
 ## 会议举办时间轴
 
-[data/conference-starts.json](data/conference-starts.json) 跨届记录各场会议的官方会期与来源。图中仅标起始日期，结束日期用于判断是否仍在举办。多会场会议只显示一条记录，以主办方公布的最早开场和最晚结束为准。官网仅给出月份或未公布具体日期时，暂不添加节点。今天以浏览器的当地日期为准，投稿是否截止则依据官网公布的绝对时刻。
+[data/conference-starts.json](data/conference-starts.json) 跨届记录各场会议的官方会期与来源。图中仅标起始日期，结束日期用于判断是否仍在举办。多会场会议只显示一条记录，以主办方公布的最早开场和最晚结束为准。官网仅给出月份或未公布具体日期时，暂不添加节点。今天以浏览器的当地日期为准。
 
 ## 本地预览
 
