@@ -1,29 +1,32 @@
-# conference
+# 会议全文截稿日期
 
-[查看网站 →](https://fanxin-gmail.github.io/conference/)
+[查看网页](https://fanxin-gmail.github.io/conference/)
 
-跟踪 ACL、EMNLP、AAAI、ICLR、ICML、NeurIPS、WWW、CVPR、ICCV、ECCV 在 2021–2027 年的录取率与投稿数量。时间轴另含 SIGIR。
+页面仅按时间先后列出未来半年内尚未截止的主会全文投稿日期，显示会议名称、届次、日期和官方时间。来源链接保留在维护用的原始记录里。历史统计、会议举办日期和 CSV 仍保存在仓库，网页不加载这些文件。
 
-CV 领域纳入的三个会议均为 ICORE2026 A*：[CVPR](https://portal.core.edu.au/conf-ranks/604/)、[ICCV](https://portal.core.edu.au/conf-ranks/638/)、[ECCV](https://portal.core.edu.au/conf-ranks/479/)。
+## 投稿截止时间轴
 
-## 页面功能
+[data/deadlines.json](data/deadlines.json) 按会议名和届次（`edition`）逐条维护，可同时收录多届。按官网公布的主会或主研究轨全文截止时间添加记录。ACL 和 EMNLP 采用最后一个符合该届资格的 ARR 全文投稿截止时间，WWW 采用主研究轨长文截止时间。待公布或该届未举办的会议直接省略。
 
-- 两张交互趋势图，逐年标记录取率与投稿论文数量，可独立显示 / 隐藏会议，也可一键全选或取消全选。
-- 投稿截止时间轴从今天起显示未来六个月内已公布、尚未截止的主会全文投稿日期。每个节点标注会议届次，筛选会议时横轴范围保持不变。
-- 会议举办时间轴展示今天前后各一年的官方会期，每场会议只标记首日。两条时间轴都标出今天，共用会议筛选，点击节点可查看官方来源。
-- 数据与来源默认折叠，展开后可按会议与年份筛选 55 条原始记录，每条含来源、核验日期和统计范围。
-- 下载 CSV（遵循表格当前筛选）；仓库同时提供完整 JSON。
-- 适配手机；数据点支持键盘 Tab / Enter / Space 操作。
+每条记录保留会议名、官方日历日期、截止时刻、原始时区和官网链接。官网只给出 AoE 日终时，显示原日期及「AoE 日终」，以次日 00:00 AoE 作为关闭边界。官网仅公布日期时，将 `deadlineAt` 设为 `null`，显示「时刻未公布」，保留至浏览器当地的该日期结束。例如 [EMNLP 2027](https://2027.emnlp.org/#important-dates) 已公布 ARR 投稿日期为 4 月 5 日，具体时刻待确认。更新时核对官网，修改 `updatedAt` 并运行 `node scripts/validate-data.mjs`。
 
-## 统计方法
+以浏览器当地的今天为起点，截止日期最晚可到六个月后的同日（含当天），目标月份没有该日时取月末。页面每分钟按官网截止时刻移除已截止的节点。若本地已跨日而 AoE 尚未截止，页面仍显示官网日期及原时区。
 
-2021–2026 年的统计已收齐。2027 年目前仅收录 AAAI，每条曲线末端标注该会议最新数据所属年份。部分数字来自录取决定公告或参会机构报道，最终出版篇数可能不同。
+## 本地预览
 
-ICCV 在 2021、2023、2025 年举办，ECCV 在 2022、2024、2026 年举办；其他年份没有数据点，不填零，也不补造年度记录。隔年举办的相邻两届用线连接；ICCV 最新点标注 `’25`，引线从实际 2025 年位置起画。[CVF 举办周期说明](https://www.thecvf.com/?page_id=529)。
+无需安装依赖或构建。于仓库目录运行 `python3 -m http.server 8765`，访问 `http://localhost:8765`。请使用 HTTP 预览，直接双击 HTML 的 `file://` 模式会阻止浏览器读取 JSON。
 
-页面和 CSV 展示录取率与投稿数量，录取数量仅保留在原始 JSON 中用于计算。投稿数量采用各届来源公布的统计口径，部分为有效投稿、送审数或 ARR 投稿池，并非统一的初始创建投稿总量；完整口径保留在 JSON 中以便追溯。
+运行 `node scripts/validate-data.mjs`、`node --check app.js` 和 `node --check timeline.mjs` 检查数据与脚本。推送到 `main` 后，GitHub Pages 从仓库根目录发布。
 
-图表录取率统一按 `accepted / submissions * 100` 计算，页面显示一位小数，CSV 保留四位。`submissions` 是来源公布的**统计分母**，可能是完整投稿、有效投稿、送审论文、或 ARR 调整后的投稿池，不能假设全部为初始投稿。来源原报百分比另存为 `reportedRate`，原报率缺失为 `null`，不能以零代替。
+## 历史统计档案
+
+下文记录历史数据文件的统计方法。2021–2026 年的统计已收齐，2027 年仅收录 AAAI。部分数字来自录取决定公告或参会机构报道，最终出版篇数可能不同。
+
+ICCV 收录 2021、2023、2025 年，ECCV 收录 2022、2024、2026 年。隔年举办的会议在其他年份不补零。[CVF 举办周期说明](https://www.thecvf.com/?page_id=529)。
+
+CSV 记录录取率与投稿数量，录取数量仅保留在原始 JSON 中用于计算。投稿数量采用各届来源公布的统计口径，部分为有效投稿、送审数或 ARR 投稿池，并非统一的初始创建投稿总量；完整口径保留在 JSON 中以便追溯。
+
+录取率统一按 `accepted / submissions * 100` 计算，CSV 保留四位。`submissions` 是来源公布的**统计分母**，可能是完整投稿、有效投稿、送审论文、或 ARR 调整后的投稿池，不能假设全部为初始投稿。来源原报百分比另存为 `reportedRate`，原报率缺失为 `null`，不能以零代替。
 
 统计范围：ACL / EMNLP 主会长短论文，AAAI Main Technical Track，ICLR / ICML / NeurIPS / WWW 主研究轨，CVPR / ICCV / ECCV 主会议。排除 Findings、独立 Position / Datasets & Benchmarks / Special 轨、Workshop、Industry、Demo 和受邀期刊论文。Poster、Spotlight、Oral 是展示形式，存在包含关系，不重复累加。
 
@@ -32,9 +35,9 @@ ICCV 在 2021、2023、2025 年举办，ECCV 在 2022、2024、2026 年举办；
 ### 重要口径
 
 - **ACL / EMNLP**：采用 ACL Anthology 程序主席序言。ARR 年份在每行说明分母调整。ACL 2024 为官方 940；EMNLP 2023 排除 58 篇受邀期刊论文，采用 1047；EMNLP 2024 采用 1271 录取决定，非后来撤稿后的 1268 出版数。
-- **AAAI**：未取得主办方逐年精确总量报告，使用当届参会研究机构同期报道，页面明确标记。2021 / 2022 / 2024 多采用送审分母；2021 机构原文“超过 7911”带有近似性。不要称全部数据为主办方官方核实。
-- **ICLR**：2021 主席录取公告为 860 / 2997；后来官方 fact sheet 的 total submissions 为 3014，不混用。2022 官方百分比存在轻微算术差异；页面按整数计算。2023–2025 采用官方 fact sheet / 新闻稿的数字。
-- **ICML 2024**：常见 2609 / 9473 **包含 Position Papers**。主席通知邮件明确给出 Position 75 / 286，因此本项目研究轨采用 `(2609−75) / (9473−286) = 2534 / 9187`。来源为研究者上传至 OpenReview 的主席邮件存档，页面标记“主席邮件存档”；部分访问可能要求验证。官方 fact sheet 只给粗略总量。其他早期 ICML 年份使用参会研究机构同期报告，2025 录取数与官方 fact sheet 交叉核验。
+- **AAAI**：未取得主办方逐年精确总量报告，使用当届参会研究机构同期报道，原始数据明确标记。2021 / 2022 / 2024 多采用送审分母；2021 机构原文“超过 7911”带有近似性。不要称全部数据为主办方官方核实。
+- **ICLR** 2021 主席录取公告为 860 / 2997，后来官方 fact sheet 的 total submissions 为 3014，不混用。2022 官方百分比存在轻微算术差异，CSV 按整数计算。2023–2025 采用官方 fact sheet / 新闻稿的数字。
+- **ICML 2024**：常见 2609 / 9473 **包含 Position Papers**。主席通知邮件明确给出 Position 75 / 286，因此本项目研究轨采用 `(2609−75) / (9473−286) = 2534 / 9187`。来源为研究者上传至 OpenReview 的主席邮件存档，原始数据标记“主席邮件存档”；部分访问可能要求验证。官方 fact sheet 只给粗略总量。其他早期 ICML 年份使用参会研究机构同期报告，2025 录取数与官方 fact sheet 交叉核验。
 - **NeurIPS 2022**：录取数取大会主席官方 highlights，分母取官方 2023 ethics review 对照表。2022 fact sheet 混合总量且有不一致数字，不用其 2905 作为主轨录取数。
 
 ### WWW 与 CV 会议来源说明
@@ -55,12 +58,12 @@ ICCV 在 2021、2023、2025 年举办，ECCV 在 2022、2024、2026 年举办；
 
 ### 2027 年来源说明
 
-- **AAAI** 主技术轨投稿 42,024 篇，录取 5,545 篇，录取率 13.2%。[亚琛工业大学](https://moves.rwth-aachen.de/news/2026-12-01-paper-accepted-at-aaai-27/)与[华中科技大学](https://grid.hust.edu.cn/info/1053/3088.htm)的参会报道一致，页面标为机构报道。
+- **AAAI** 主技术轨投稿 42,024 篇，录取 5,545 篇，录取率 13.2%。[亚琛工业大学](https://moves.rwth-aachen.de/news/2026-12-01-paper-accepted-at-aaai-27/)与[华中科技大学](https://grid.hust.edu.cn/info/1053/3088.htm)的参会报道一致，原始数据标为机构报道。
 - **ICLR** 的[参会团队报道](https://cida.uos.ac.kr/2026/12/17/ICLR-2027-TTFS-Transformer-conversion-accepted.html)仅给出约 45,000 篇投稿和约 24% 的录取率。等核实同一统计口径下的确切投稿数和录取数后再收录。
 
 最近一次更新为 **2026-12-26**。逐条核验日期和来源见 [data/conferences.json](data/conferences.json)。
 
-## 更新数据
+### 更新历史统计档案
 
 1. 修改 `data/conferences.json`。每条保留 `conference`、`year`、`accepted`、`submissions`、`reportedRate`、`scope`、`note`、`sources`、`verifiedAt`。
 2. 优先使用官方程序主席报告、统计表、新闻稿；需要机构报道或原始通知存档时，分别标记 `institution` 或 `archive`，并说明证据的限制。`official` 不能用于普通汇总站。
@@ -69,21 +72,3 @@ ICCV 在 2021、2023、2025 年举办，ECCV 在 2022、2024、2026 年举办；
 5. 提交并推送到 `main`。GitHub Pages 从 `main` 根目录自动发布，GitHub Actions 验证数据完整性、唯一性、来源字段及 CSV 一致性。
 
 这是可持续维护的人工核验数据集，**未配置自动抓取或定期更新任务**。源站口径变化需要人工核对；不要无审查地用网页篇数覆盖历史录取决定数。
-
-## 投稿截止时间轴
-
-[data/deadlines.json](data/deadlines.json) 按会议名和届次（`edition`）逐条维护，可同时收录多届。按官网公布的主会或主研究轨全文截止时间添加记录。ACL 和 EMNLP 采用最后一个符合该届资格的 ARR 全文投稿截止时间，WWW 采用主研究轨长文截止时间。待公布或该届未举办的会议直接省略。
-
-每条记录保留会议名、官方日历日期、截止时刻、原始时区和官网链接。官网只给出 AoE 日终时，显示原日期及「AoE 日终」，以次日 00:00 AoE 作为关闭边界。官网仅公布日期时，将 `deadlineAt` 设为 `null`，显示「时刻未公布」，保留至浏览器当地的该日期结束。例如 [EMNLP 2027](https://2027.emnlp.org/#important-dates) 已公布 ARR 投稿日期为 4 月 5 日，具体时刻待确认。更新时核对官网，修改 `updatedAt` 并运行 `node scripts/validate-data.mjs`。
-
-以浏览器当地的今天为起点，截止日期最晚可到六个月后的同日（含当天），目标月份没有该日时取月末。页面每分钟按官网截止时刻移除已截止的节点。若本地已跨日而 AoE 尚未截止，节点保留在今天的位置，仍显示官网日期及原时区。
-
-## 会议举办时间轴
-
-[data/conference-starts.json](data/conference-starts.json) 跨届记录各场会议的官方会期与来源。图中仅标起始日期，结束日期用于判断是否仍在举办。多会场会议只显示一条记录，以主办方公布的最早开场和最晚结束为准。官网仅给出月份或未公布具体日期时，暂不添加节点。今天以浏览器的当地日期为准。
-
-## 本地预览
-
-无需安装依赖或构建。于仓库目录运行 `python3 -m http.server 8765`，访问 `http://localhost:8765`。请使用 HTTP 预览，直接双击 HTML 的 `file://` 模式会阻止浏览器读取 JSON。
-
-图表由原生 SVG / JavaScript 绘制，无第三方图表运行库。使用系统字体，无外部字体请求。GitHub Pages 设为 `Deploy from a branch` → `main` → `/ (root)`。

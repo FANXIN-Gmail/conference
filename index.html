@@ -1,47 +1,25 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="AI 顶会录取率、投稿数量、投稿截止时间与会议举办时间。">
-<title>conference</title>
-<link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./styles.css?v=timeline-status">
-<script src="./app.js?v=20261226" type="module"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>全文截稿日期（未来半年）</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css?v=deadlines-only">
+  <script type="module" src="./app.js?v=deadlines-only"></script>
 </head>
 <body>
-<main class="wrap">
-<header><a href="https://github.com/FANXIN-Gmail/conference" target="_blank" rel="noopener noreferrer">GitHub ↗</a></header>
-<p id="loading" role="status">正在载入数据…</p>
-<div id="dashboard" hidden>
-<div class="controls"><div id="filters" class="conference-filters" role="group" aria-label="选择显示的会议"></div><div class="selection-actions" role="group" aria-label="批量选择会议"><button id="select-all" class="quiet-button" type="button">全选</button><button id="clear-all" class="quiet-button" type="button">取消全选</button></div></div>
-<div class="chart-grid">
-<section class="chart-panel" aria-labelledby="rate-title"><div class="chart-heading"><h2 id="rate-title">录取率</h2><span>单位：%</span></div><div id="rate-chart" class="chart-container"></div></section>
-<section class="chart-panel" aria-labelledby="count-title"><div class="chart-heading"><h2 id="count-title">投稿数量</h2><span>单位：篇</span></div><div id="count-chart" class="chart-container"></div></section>
-</div>
-<section class="deadline-panel chart-panel" aria-labelledby="deadline-title">
-<div class="chart-heading timeline-heading">
-<h2 id="deadline-title">投稿截止时间轴（未来半年）</h2>
-</div>
-<div id="deadline-timeline" class="deadline-scroll" tabindex="0" role="region" aria-label="投稿截止日期时间轴，可横向滚动"></div>
-</section>
-<section class="deadline-panel chart-panel" aria-labelledby="conference-start-title">
-<div class="chart-heading timeline-heading">
-<h2 id="conference-start-title">会议举办时间轴</h2>
-<div class="timeline-legend"><span class="timeline-closed">已举办</span><span class="timeline-ongoing">举办中</span><span class="timeline-upcoming">即将举办</span></div>
-</div>
-<div id="conference-start-timeline" class="deadline-scroll" tabindex="0" role="region" aria-label="会议开始日期时间轴，可横向滚动"></div>
-</section>
-<details class="sources">
-<summary>数据与来源</summary>
-<p class="note">CV 会议 CORE A* 评级（ICORE 2026）：<a href="https://portal.core.edu.au/conf-ranks/604/" target="_blank" rel="noopener noreferrer">CVPR ↗</a>、<a href="https://portal.core.edu.au/conf-ranks/638/" target="_blank" rel="noopener noreferrer">ICCV ↗</a>、<a href="https://portal.core.edu.au/conf-ranks/479/" target="_blank" rel="noopener noreferrer">ECCV ↗</a>。</p>
-<div class="table-toolbar"><label>会议 <select id="table-conference"><option value="all">全部</option></select></label><label>年份 <select id="table-year"><option value="all">全部</option></select></label><button id="download-csv" class="quiet-button" type="button">下载 CSV ↓</button><span id="table-count" aria-live="polite"></span></div>
-<div class="table-scroll" tabindex="0" role="region" aria-label="会议年度数据，可横向滚动"><table><caption class="sr-only">会议各年投稿数量、录取率与来源</caption><thead><tr><th scope="col">会议 / 年份</th><th scope="col" class="numeric">投稿数量</th><th scope="col" class="numeric">录取率</th><th scope="col">来源与口径</th></tr></thead><tbody id="data-table"></tbody></table></div>
-</details>
-</div>
-<noscript><p>请启用 JavaScript 查看图表，或下载 <a href="./data/conferences.csv">CSV 数据</a>。</p></noscript>
-<footer><span>conference</span><span id="updated"></span></footer>
-</main>
-<div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  <main>
+    <h1>全文截稿日期 <span>未来半年</span></h1>
+    <p id="status" role="status"></p>
+    <noscript>请启用 JavaScript 查看截稿日期。</noscript>
+    <ol id="deadline-timeline" aria-label="按全文截稿日期排序"></ol>
+    <template id="deadline">
+      <li>
+        <strong></strong>
+        <time><span class="date"></span> <span class="clock"></span></time>
+      </li>
+    </template>
+  </main>
 </body>
 </html>
