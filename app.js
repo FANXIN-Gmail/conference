@@ -10,7 +10,8 @@ const tooltip = $('tooltip');
 
 function hideTooltip() { tooltip.hidden = true; }
 function showTooltip(event, row) {
-  tooltip.innerHTML = `<strong>${escape(row.conference)} · ${row.year}</strong><em>${percent(row)}</em><br><span>投稿数量：${number(row.submissions)} 篇</span>`;
+  const note = row.displayNote;
+  tooltip.innerHTML = `<strong>${escape(row.conference)} · ${row.year}</strong><em>${percent(row)}</em><br><span>录用 ${number(row.accepted)} 篇 · 投稿 ${number(row.submissions)} 篇</span>${note ? `<br><span>${escape(note)}</span>` : ''}`;
   tooltip.hidden = false;
   const rect = event.currentTarget.getBoundingClientRect();
   const x = event.clientX || rect.left + rect.width / 2;
@@ -30,7 +31,7 @@ function renderChart(id, metric) {
   const max = Math.ceil(Math.max(...allValues) / step) * step;
   const x = year => left + years.indexOf(year) * plotW / Math.max(1, years.length - 1);
   const y = value => top + plotH - value / max * plotH;
-  const parts = [`<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${isRate ? '录取率' : '投稿数量'}趋势，${years[0]}至${years.at(-1)}年。各数据点可用 Tab 键浏览。">`];
+  const parts = [`<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${isRate ? '主会长文录用率' : '主会长文投稿量'}趋势，${years[0]}至${years.at(-1)}年。各数据点可用 Tab 键浏览。">`];
   parts.push(`<rect x="${x(focusYear)-14}" y="${top}" width="28" height="${plotH}" rx="4" fill="#f1f4f7"/>`);
   for (let v = 0; v <= max; v += step) {
     parts.push(`<line x1="${left}" y1="${y(v)}" x2="${W-right}" y2="${y(v)}" stroke="#e7ecf1" stroke-dasharray="3 4"/><text class="axis-label" x="${left-10}" y="${y(v)+4}" text-anchor="end">${isRate ? `${v}%` : number(v)}</text>`);
@@ -44,10 +45,19 @@ function renderChart(id, metric) {
   const selectedSeries = dataset.conferences.filter(c => selected.has(c.id));
   selectedSeries.forEach(c => {
     const rows = dataset.records.filter(r => r.conference === c.id).sort((a,b) => a.year-b.year);
-    const points = rows.map(r => `${x(r.year)},${y(isRate ? rate(r) : r.submissions)}`).join(' ');
-    parts.push(`<polyline points="${points}" fill="none" stroke="${c.color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`);
+    // Break the line across missing editions, but connect consecutive biennial events.
+    const editions = c.eventYears ?? years;
+    const segments = [];
+    rows.forEach((row, i) => {
+      if (!i || editions.indexOf(row.year) !== editions.indexOf(rows[i-1].year) + 1) segments.push([]);
+      segments.at(-1).push(`${x(row.year)},${y(isRate ? rate(row) : row.submissions)}`);
+    });
+    for (const segment of segments) {
+      if (segment.length < 2) continue;
+      parts.push(`<polyline points="${segment.join(' ')}" fill="none" stroke="${c.color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`);
+    }
     rows.forEach(r => {
-      const label = `${r.conference} ${r.year}，录取率 ${percent(r)}，投稿 ${number(r.submissions)} 篇。按回车查看该年度。`;
+      const label = `${r.conference} ${r.year}，主会长文录用率 ${percent(r)}，录用 ${number(r.accepted)} 篇，投稿 ${number(r.submissions)} 篇。${escape(r.displayNote ?? '')}按回车查看该年度。`;
       parts.push(`<circle class="chart-point" cx="${x(r.year)}" cy="${y(isRate ? rate(r) : r.submissions)}" r="${r.year===focusYear ? 4.8 : 3.6}" fill="white" stroke="${c.color}" stroke-width="2" tabindex="0" role="button" aria-label="${label}" data-conference="${c.id}" data-year="${r.year}"><title>${label}</title></circle>`);
     });
     const last = rows.at(-1);
@@ -65,9 +75,10 @@ function renderChart(id, metric) {
   }
   labels.forEach(l=>{
     const label = `${l.c.id} ${shortYear(l.row.year)}`;
-    parts.push(`<path d="M ${l.actualX+5} ${l.actual} L ${labelX-8} ${l.labelY} L ${labelX-4} ${l.labelY}" fill="none" stroke="${l.c.color}" stroke-width=".8" opacity=".6"/><text class="series-label" x="${labelX}" y="${l.labelY+3}" fill="${l.c.color}">${label} ${isRate ? percent(l.row) : number(l.row.submissions)}</text>`);
+    const dash = l.row.year < years.at(-2) ? ' stroke-dasharray="3 4"' : '';
+    parts.push(`<path${dash} d="M ${l.actualX+5} ${l.actual} L ${labelX-8} ${l.labelY} L ${labelX-4} ${l.labelY}" fill="none" stroke="${l.c.color}" stroke-width=".8" opacity=".6"/><text class="series-label" x="${labelX}" y="${l.labelY+3}" fill="${l.c.color}">${label} ${isRate ? percent(l.row) : number(l.row.submissions)}</text>`);
   });
-  if (!selectedSeries.length) {
+  if (!labels.length) {
     const message = selected.size ? '所选会议暂无统计数据' : '请选择至少一个会议';
     parts.push(`<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="13" fill="#697787">${message}</text>`);
   }
@@ -126,7 +137,7 @@ async function init(){
     if(!response.ok)throw new Error('无法读取数据文件');
     deadlines = deadlineData;
     dataset=await response.json();
-    years=[...new Set(dataset.records.map(r=>r.year))].sort((a,b)=>a-b);
+    years=Array.from({length:dataset.window.end-dataset.window.start+1},(_,i)=>dataset.window.start+i);
     focusYear=years.at(-1);
     const statisticsIds = new Set(dataset.conferences.map(c => c.id));
     const timelineIds = new Set(deadlines?.records.map(row => row.conference));

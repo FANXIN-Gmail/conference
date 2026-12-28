@@ -6,8 +6,17 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const data = JSON.parse(readFileSync(path.join(root,'data/conferences.json'),'utf8'));
 const ids = new Set(data.conferences.map(c=>c.id));
 assert.equal(ids.size,data.conferences.length,'Conference IDs must be unique');
-assert.equal(data.schemaVersion,1);
+assert.equal(data.schemaVersion,2);
 assert.match(data.updatedAt,/^\d{4}-\d{2}-\d{2}$/);
+function checkSources(row,key){
+  assert.match(row.verifiedAt,/^\d{4}-\d{2}-\d{2}$/);
+  assert(row.sources.length>0,key);
+  for(const source of row.sources){
+    assert(['official','institution','archive'].includes(source.kind),key);
+    assert(source.title.length>0,key);
+    assert.equal(new URL(source.url).protocol,'https:',key);
+  }
+}
 const seen=new Set();
 for(const row of data.records){
   assert(ids.has(row.conference),`Unknown conference ${row.conference}`);
@@ -18,13 +27,20 @@ for(const row of data.records){
   assert(Number.isInteger(row.submissions)&&row.submissions>=row.accepted,key);
   assert(row.reportedRate===null||(typeof row.reportedRate==='number'&&row.reportedRate>0&&row.reportedRate<=100),key);
   assert(row.note.length>20&&row.scope.length>0,`Missing provenance note ${key}`);
-  assert.match(row.verifiedAt,/^\d{4}-\d{2}-\d{2}$/);
-  assert(row.sources.length>0,key);
-  for(const source of row.sources){
-    assert(['official','institution','archive'].includes(source.kind),key);
-    assert(source.title.length>0,key);
-    assert.equal(new URL(source.url).protocol,'https:',key);
-  }
+  const scope = ['ACL','EMNLP'].includes(row.conference) ? '主会长文' : '主会研究全文';
+  assert(row.scope.startsWith(scope) && !/长短|短文|\bshort\b/i.test(row.scope),`Check paper type: ${key}`);
+  if (row.displayNote !== undefined) assert(row.displayNote.trim().length>0,key);
+  checkSources(row,key);
+}
+// Keep documented historical gaps distinct from future releases and years without a conference.
+const unavailable = new Set();
+for(const row of data.window.unavailable){
+  const key = `${row.conference}-${row.year}`;
+  assert(ids.has(row.conference) && Number.isInteger(row.year),key);
+  assert(!seen.has(key) && !unavailable.has(key),`Duplicate or conflicting gap: ${key}`);
+  assert(row.reason.trim().length>0 && !('accepted' in row) && !('submissions' in row),key);
+  checkSources(row,key);
+  unavailable.add(key);
 }
 // A new edition may report decisions before other conferences in the same year.
 const pending = new Set(data.window.pending ?? []);
@@ -38,7 +54,8 @@ for(const c of data.conferences){
     if (y === data.window.end && pending.delete(c.id)) {
       assert(!seen.has(`${c.id}-${y}`), `Remove ${c.id} from pending`);
     } else {
-      assert(seen.has(`${c.id}-${y}`),`Missing ${c.id} ${y}`);
+      const key = `${c.id}-${y}`;
+      assert(seen.has(key) || unavailable.delete(key),`Missing ${c.id} ${y}`);
     }
   }
   for(const row of data.records.filter(r=>r.conference===c.id))assert(eventYears.includes(row.year),`Conference not held: ${c.id} ${row.year}`);
@@ -48,6 +65,7 @@ for(const c of data.conferences){
   }
 }
 assert.equal(pending.size, 0, `Invalid pending conferences: ${[...pending].join(', ')}`);
+assert.equal(unavailable.size, 0, `Invalid unavailable editions: ${[...unavailable].join(', ')}`);
 const csvPath=path.join(root,'data/conferences.csv');
 const header=['conference','year','submissions','acceptance_rate_percent','scope','verified_at','sources'];
 const rows=data.records.map(r=>[r.conference,r.year,r.submissions,(100*r.accepted/r.submissions).toFixed(4),r.scope,r.verifiedAt,r.sources.map(s=>s.url).join(' | ')]);

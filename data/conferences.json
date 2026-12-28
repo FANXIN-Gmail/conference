@@ -1,12 +1,156 @@
 {
-  "schemaVersion": 1,
-  "updatedAt": "2026-12-26",
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-28",
   "window": {
     "start": 2021,
     "end": 2027,
-    "pending": ["ACL", "EMNLP", "ICLR", "ICML", "NeurIPS", "WWW", "CVPR", "ICCV"]
+    "pending": ["ACL", "EMNLP", "ICML", "NeurIPS", "WWW", "CVPR", "ICCV"],
+    "unavailable": [
+      {
+        "conference": "AAAI",
+        "year": 2021,
+        "reason": "参会机构报道未明确区分主技术轨与特别轨。分轨论文集可以核实出版篇数，无法确认主技术轨对应的投稿分母。",
+        "sources": [
+          {
+            "title": "USC Viterbi 参会机构报告",
+            "url": "https://viterbischool.usc.edu/news/2021/02/usc-at-aaai-21-algorithmic-fairness-electoral-college-strategy-de-biasing-machine-learning/",
+            "kind": "institution"
+          },
+          {
+            "title": "AAAI Press 分轨论文集",
+            "url": "https://aaai.org/proceeding/aaai-35-2021/",
+            "kind": "official"
+          },
+          {
+            "title": "AAAI 2021 录用名单（含分轨信息）",
+            "url": "https://aaai.org/wp-content/uploads/2023/01/AAAI-21_Accepted-Paper-List.Main_.Technical.Track_.pdf",
+            "kind": "official"
+          }
+        ],
+        "verifiedAt": "2026-12-28"
+      },
+      {
+        "conference": "AAAI",
+        "year": 2022,
+        "reason": "参会机构报道未明确区分主技术轨与特别轨。分轨论文集可以核实出版篇数，无法确认主技术轨对应的投稿分母。",
+        "sources": [
+          {
+            "title": "Oxford Computer Science 参会报告",
+            "url": "https://www.cs.ox.ac.uk/news/2022-full.html",
+            "kind": "institution"
+          },
+          {
+            "title": "AAAI Press 分轨论文集",
+            "url": "https://aaai.org/proceeding/aaai-36-2022/",
+            "kind": "official"
+          }
+        ],
+        "verifiedAt": "2026-12-28"
+      },
+      {
+        "conference": "AAAI",
+        "year": 2023,
+        "reason": "参会机构报道未明确区分主技术轨与特别轨。分轨论文集可以核实出版篇数，无法确认主技术轨对应的投稿分母。",
+        "sources": [
+          {
+            "title": "Oxford Computer Science 参会报告",
+            "url": "https://www.cs.ox.ac.uk/news/2125-full.html",
+            "kind": "institution"
+          },
+          {
+            "title": "AAAI Press 分轨论文集",
+            "url": "https://aaai.org/proceeding/aaai-37-2023/",
+            "kind": "official"
+          }
+        ],
+        "verifiedAt": "2026-12-28"
+      },
+      {
+        "conference": "ACL",
+        "year": 2022,
+        "reason": "主席公布了长文录用数，未在历史可比的 ARR 投稿池中单列长文数。评审后选择提交给 ACL 的长文数只适用于 commitment 口径。",
+        "sources": [
+          {
+            "title": "程序主席序言 · PDF 第 8 页",
+            "url": "https://aclanthology.org/2022.acl-long.0.pdf#page=8",
+            "kind": "official"
+          },
+          {
+            "title": "ACL 2022 程序主席报告（第 3.4 节）",
+            "url": "https://docs.google.com/document/d/1NMuyNOMQD4Xt-tqh4CgiTYEkyhFAQBGFwcyfUCi2obc/edit?usp=sharing",
+            "kind": "official"
+          }
+        ],
+        "verifiedAt": "2026-12-28"
+      },
+      {
+        "conference": "ACL",
+        "year": 2024,
+        "reason": "官方调整后的 ARR 投稿池未单列长文数，不能从长文出版量推算投稿量。",
+        "sources": [
+          {
+            "title": "程序主席序言 · PDF 第 9 页",
+            "url": "https://aclanthology.org/2024.acl-long.0.pdf#page=9",
+            "kind": "official"
+          }
+        ],
+        "verifiedAt": "2026-12-28"
+      },
+      {
+        "conference": "ACL",
+        "year": 2025,
+        "reason": "跨轮次去重的 ARR 投稿池未单列长文数。",
+        "sources": [
+          {
+            "title": "程序主席序言 · PDF 第 8 页",
+            "url": "https://aclanthology.org/2025.acl-long.0.pdf#page=8",
+            "kind": "official"
+          }
+        ],
+        "verifiedAt": "2026-12-28"
+      },
+      {
+        "conference": "ACL",
+        "year": 2026,
+        "reason": "官方合并两次 ARR 周期后的投稿池未单列长文数。",
+        "sources": [
+          {
+            "title": "程序主席序言 · PDF 第 7 页",
+            "url": "https://aclanthology.org/2026.acl-long.0.pdf#page=7",
+            "kind": "official"
+          }
+        ],
+        "verifiedAt": "2026-12-28"
+      },
+      {
+        "conference": "EMNLP",
+        "year": 2024,
+        "reason": "官方仅列合并的 ARR 投稿分母，且录取后撤稿的篇幅类型未分列。",
+        "sources": [
+          {
+            "title": "程序主席序言 · PDF 第 8 页",
+            "url": "https://aclanthology.org/2024.emnlp-main.0.pdf#page=8",
+            "kind": "official"
+          }
+        ],
+        "verifiedAt": "2026-12-28"
+      },
+      {
+        "conference": "EMNLP",
+        "year": 2025,
+        "reason": "有主会长文录用数，未核实跨轮次 ARR 投稿池中的长文数。",
+        "sources": [
+          {
+            "title": "程序主席序言 · PDF 第 9 页",
+            "url": "https://aclanthology.org/2025.emnlp-main.0.pdf#page=9",
+            "kind": "official"
+          }
+        ],
+        "verifiedAt": "2026-12-28"
+      }
+    ]
   },
-  "rateMethod": "accepted / submissions * 100; submissions is the source-specific denominator, not necessarily all initial submissions.",
+  "rateMethod": "100 × accepted / submissions. Both counts cover main-track long papers or the equivalent full research papers. Each edition retains its documented submission pool.",
   "conferences": [
     {
       "id": "ACL",
@@ -99,223 +243,97 @@
     {
       "conference": "ACL",
       "year": 2021,
-      "accepted": 710,
-      "submissions": 3350,
-      "reportedRate": 21.2,
-      "scope": "主会长短论文，不含 Findings",
-      "note": "571 长篇与 139 短篇；分母为完整投稿数。不含 Findings。",
+      "accepted": 571,
+      "submissions": 2327,
+      "reportedRate": 24.5,
+      "scope": "主会长文（完整投稿）",
+      "note": "ACL-IJCNLP 程序主席报告第 17 页表 1 的 Long 行列出 2,327 篇长文投稿，主会录取 571 篇。",
       "sources": [
         {
-          "title": "程序主席序言 · PDF 第 6 页",
+          "title": "ACL-IJCNLP 2021 程序主席报告（表 1）",
+          "url": "https://www.aclweb.org/adminwiki/images/0/04/ACL-IJCNLP_2021_Program_Chair_Report.pdf#page=17",
+          "kind": "official"
+        },
+        {
+          "title": "ACL Anthology 程序主席序言（第 6 页）",
           "url": "https://aclanthology.org/2021.acl-long.0.pdf#page=6",
           "kind": "official"
         }
       ],
-      "verifiedAt": "2026-10-20"
-    },
-    {
-      "conference": "ACL",
-      "year": 2022,
-      "accepted": 701,
-      "submissions": 3378,
-      "reportedRate": 20.75,
-      "scope": "主会长短论文，不含 Findings",
-      "note": "604 长篇与 97 短篇；分母为相关 ARR 月份去重并按首选会议调整的投稿池，实际 committed 1918。官方另报 commitment 口径 36.54%，此处采用历史比较口径。",
-      "sources": [
-        {
-          "title": "程序主席序言 · PDF 第 8 页",
-          "url": "https://aclanthology.org/2022.acl-long.0.pdf#page=8",
-          "kind": "official"
-        }
-      ],
-      "verifiedAt": "2026-10-20"
+      "verifiedAt": "2026-12-28"
     },
     {
       "conference": "ACL",
       "year": 2023,
-      "accepted": 1074,
-      "submissions": 4864,
-      "reportedRate": 22.08,
-      "scope": "主会长短论文，不含 Findings",
-      "note": "910 长篇与 164 短篇；分母 4559 直接投稿 + 305 ARR commitments。排除受邀的 53 篇 TACL / CL 论文和 Findings。",
+      "accepted": 910,
+      "submissions": 3872,
+      "reportedRate": 23.5,
+      "scope": "主会长文（直接投稿和 ARR 转投）",
+      "note": "长文直接投稿 3,601 篇，加上经 ARR 提交的 271 篇长文，合计 3,872 篇。主会录取 910 篇，按程序主席的录取决定计数。",
       "sources": [
         {
-          "title": "程序主席序言 · PDF 第 10 页",
+          "title": "ACL Anthology 程序主席序言（第 10 页）",
           "url": "https://aclanthology.org/2023.acl-long.0.pdf#page=10",
           "kind": "official"
         }
       ],
-      "verifiedAt": "2026-10-20"
-    },
-    {
-      "conference": "ACL",
-      "year": 2024,
-      "accepted": 940,
-      "submissions": 4407,
-      "reportedRate": 21.3,
-      "scope": "主会长短论文，不含 Findings",
-      "note": "采用官方决策数 940（不同于部分汇总站的 943）。分母从 February ARR 投稿池中排除早期撤稿、desk reject，并按首选会议和跨周期 commitments 调整；实际 committed 2931。Findings 975 不计入。",
-      "sources": [
-        {
-          "title": "程序主席序言 · PDF 第 9 页",
-          "url": "https://aclanthology.org/2024.acl-long.0.pdf#page=9",
-          "kind": "official"
-        }
-      ],
-      "verifiedAt": "2026-10-20"
-    },
-    {
-      "conference": "ACL",
-      "year": 2025,
-      "accepted": 1699,
-      "submissions": 8360,
-      "reportedRate": 20.3,
-      "scope": "主会长短论文，不含 Findings",
-      "note": "官方分母为 December 2024 与 February 2025 ARR 的唯一投稿池 8360；实际 committed 5501，不能混作同一分母。Findings 1392 不计入。",
-      "sources": [
-        {
-          "title": "程序主席序言 · PDF 第 8 页",
-          "url": "https://aclanthology.org/2025.acl-long.0.pdf#page=8",
-          "kind": "official"
-        }
-      ],
-      "verifiedAt": "2026-10-20"
+      "verifiedAt": "2026-12-28"
     },
     {
       "conference": "EMNLP",
       "year": 2021,
-      "accepted": 840,
-      "submissions": 3600,
-      "reportedRate": 23.3,
-      "scope": "主会长短论文，不含 Findings",
-      "note": "3717 原始投稿，排除撤稿和 desk reject 后为 3600；采用官方统计表的 840。独立 ARR 试点另有 17 投稿、6 主会录取，未纳入该表。此行不是 Anthology 最终出版篇数。",
+      "accepted": 650,
+      "submissions": 2540,
+      "reportedRate": 25.6,
+      "scope": "主会长文（常规送审）",
+      "note": "采用程序主席主会统计表的 Long 列。2,540 篇送审，口头报告 249 篇、海报 401 篇。第 6 页另列的 ARR 试点不在这张表内，分子和分母均未计入。",
       "sources": [
         {
-          "title": "程序主席序言 · PDF 第 5 页",
+          "title": "ACL Anthology 程序主席序言（第 5 页）",
           "url": "https://aclanthology.org/2021.emnlp-main.0.pdf#page=5",
+          "kind": "official"
+        },
+        {
+          "title": "ACL Anthology 程序主席序言（第 6 页）",
+          "url": "https://aclanthology.org/2021.emnlp-main.0.pdf#page=6",
           "kind": "official"
         }
       ],
-      "verifiedAt": "2026-10-20"
+      "verifiedAt": "2026-12-28"
     },
     {
       "conference": "EMNLP",
       "year": 2022,
-      "accepted": 829,
-      "submissions": 4190,
-      "reportedRate": 20,
-      "scope": "主会长短论文，不含 Findings",
-      "note": "715 长篇与 114 短篇；4190 含 275 ARR commitments 和 225 desk reject，实际审稿 3965。官方取整报告 20%，页面依整数计算为 19.8%。本来源虽位于 Findings 卷，但序言同时陈述主会统计；录取数不含 Findings。",
+      "accepted": 715,
+      "submissions": 3242,
+      "reportedRate": 22,
+      "scope": "主会长文（含 ARR 转投）",
+      "note": "程序主席表格的 Long 列列出含 ARR 转投的 3,242 篇长文。主会口头报告 163 篇和海报 552 篇，共录取 715 篇。",
       "sources": [
         {
-          "title": "程序主席序言 · PDF 第 3 页",
-          "url": "https://aclanthology.org/2022.findings-emnlp.0.pdf#page=3",
+          "title": "ACL Anthology 程序主席序言（第 7 页）",
+          "url": "https://aclanthology.org/2022.emnlp-main.0.pdf#page=7",
           "kind": "official"
         }
       ],
-      "verifiedAt": "2026-10-20"
+      "verifiedAt": "2026-12-28"
     },
     {
       "conference": "EMNLP",
       "year": 2023,
-      "accepted": 1047,
-      "submissions": 4909,
-      "reportedRate": 21.3,
-      "scope": "主会长短论文，不含 Findings",
-      "note": "901 长篇与 146 短篇；4909 含 134 ARR commitments 与 256 desk reject。序言另列 1105 包含 49 TACL + 9 CL 受邀论文，本行扣除这 58 篇。不含 Findings。",
+      "accepted": 901,
+      "submissions": 3868,
+      "reportedRate": 23.3,
+      "scope": "主会长文（含 ARR 转投）",
+      "note": "程序主席表格的 Long 列列出 3,868 篇长文投稿，主会录取 901 篇。排除 Findings 以及 TACL 和 CL 期刊受邀报告。",
       "sources": [
         {
-          "title": "程序主席序言 · PDF 第 7 页",
+          "title": "ACL Anthology 程序主席序言（第 7 页）",
           "url": "https://aclanthology.org/2023.emnlp-main.0.pdf#page=7",
           "kind": "official"
         }
       ],
-      "verifiedAt": "2026-10-20"
-    },
-    {
-      "conference": "EMNLP",
-      "year": 2024,
-      "accepted": 1271,
-      "submissions": 6105,
-      "reportedRate": 20.8,
-      "scope": "主会长短论文，不含 Findings",
-      "note": "采用最初录取决定 1271；其后 3 篇撤回，最终出版 1268。分母 6395 减去 70 早期撤稿与 220 desk reject 为 6105，与实际 committed 6108 不同。",
-      "sources": [
-        {
-          "title": "程序主席序言 · PDF 第 8 页",
-          "url": "https://aclanthology.org/2024.emnlp-main.0.pdf#page=8",
-          "kind": "official"
-        }
-      ],
-      "verifiedAt": "2026-10-20"
-    },
-    {
-      "conference": "EMNLP",
-      "year": 2025,
-      "accepted": 1811,
-      "submissions": 8174,
-      "reportedRate": 22.16,
-      "scope": "主会长短论文，不含 Findings",
-      "note": "1668 长篇与 143 短篇；分母采用官方多 ARR 周期表合计 8174，包含 778 早期撤稿和 670 desk reject。实际 commitment 阶段 4512。官方对分母的文字说明有歧义，此处保留表中口径。Findings 1417 不计入。",
-      "sources": [
-        {
-          "title": "程序主席序言 · PDF 第 9 页",
-          "url": "https://aclanthology.org/2025.emnlp-main.0.pdf#page=9",
-          "kind": "official"
-        }
-      ],
-      "verifiedAt": "2026-10-20"
-    },
-    {
-      "conference": "AAAI",
-      "year": 2021,
-      "accepted": 1692,
-      "submissions": 7911,
-      "reportedRate": 21,
-      "scope": "Main Technical Track",
-      "note": "USC 报告区分 9034 总投稿、超过 7911 篇送审、1692 录取。本行采用通行送审分母 7911；原文“超过”使分母带有近似性。原报率取整为 21%。",
-      "sources": [
-        {
-          "title": "USC Viterbi 参会机构报告",
-          "url": "https://viterbischool.usc.edu/news/2021/02/usc-at-aaai-21-algorithmic-fairness-electoral-college-strategy-de-biasing-machine-learning/",
-          "kind": "institution"
-        }
-      ],
-      "verifiedAt": "2026-10-20"
-    },
-    {
-      "conference": "AAAI",
-      "year": 2022,
-      "accepted": 1349,
-      "submissions": 9020,
-      "reportedRate": 15,
-      "scope": "Main Technical Track",
-      "note": "9251 总投稿，9020 送审，1349 录取。分母采用送审论文；不是全部初始投稿。",
-      "sources": [
-        {
-          "title": "Oxford Computer Science 参会报告",
-          "url": "https://www.cs.ox.ac.uk/news/2022-full.html",
-          "kind": "institution"
-        }
-      ],
-      "verifiedAt": "2026-10-20"
-    },
-    {
-      "conference": "AAAI",
-      "year": 2023,
-      "accepted": 1721,
-      "submissions": 8777,
-      "reportedRate": 19.6,
-      "scope": "Main Technical Track",
-      "note": "Oxford 报道列出 8777 投稿、1721 录取；未进一步说明撤稿或 desk reject 的排除方式。",
-      "sources": [
-        {
-          "title": "Oxford Computer Science 参会报告",
-          "url": "https://www.cs.ox.ac.uk/news/2125-full.html",
-          "kind": "institution"
-        }
-      ],
-      "verifiedAt": "2026-10-20"
+      "verifiedAt": "2026-12-28"
     },
     {
       "conference": "AAAI",
@@ -323,7 +341,7 @@
       "accepted": 2342,
       "submissions": 9862,
       "reportedRate": 23.75,
-      "scope": "Main Technical Track",
+      "scope": "主会研究全文（Main Technical Track）",
       "note": "主技术轨 12100 初始投稿，9862 送审，2342 录取；采用送审分母。Arkansas 研究组同期报告有完整数字，核验时搜索索引可读、直接抓取间歇失败；官方名单补充确认赛道。",
       "sources": [
         {
@@ -345,7 +363,7 @@
       "accepted": 3032,
       "submissions": 12957,
       "reportedRate": 23.4,
-      "scope": "Main Technical Track",
+      "scope": "主会研究全文（Main Technical Track）",
       "note": "主技术轨 3032 / 12957。分母为公开报道的有效投稿口径，不是全部创建的投稿；北海道大学与 USC 报道交叉核验。",
       "sources": [
         {
@@ -367,7 +385,7 @@
       "accepted": 860,
       "submissions": 2997,
       "reportedRate": 28.7,
-      "scope": "Main Research Track",
+      "scope": "主会研究全文（Main Research Track）",
       "note": "程序主席录取公告列出 2997 full submissions、860 accepted。后来官方 Fact Sheet 的总投稿为 3014，属于不同快照，此处保留决定公告分母。Oral / Spotlight 为录取论文子集，不累加。",
       "sources": [
         {
@@ -389,7 +407,7 @@
       "accepted": 1095,
       "submissions": 3391,
       "reportedRate": 32.26,
-      "scope": "Main Research Track",
+      "scope": "主会研究全文（Main Research Track）",
       "note": "官方列出 3391 submitted、1095 accepted。PDF 原报率为 32.26%，与整数计算的 32.29% 略有差异；页面统一依整数计算。55 Oral、175 Spotlight 均属于录取论文，不能与总数再相加。",
       "sources": [
         {
@@ -406,7 +424,7 @@
       "accepted": 1574,
       "submissions": 4938,
       "reportedRate": 31,
-      "scope": "Main Research Track",
+      "scope": "主会研究全文（Main Research Track）",
       "note": "采用官方 Fact Sheet 的 4938 投稿、1574 录取；6381 是 abstract submissions，不用作分母。Tiny Papers 独立轨不计入。 官方原报率取整为 31%，与整数计算的 31.88% 不完全一致，页面保留计算值。",
       "sources": [
         {
@@ -423,7 +441,7 @@
       "accepted": 2260,
       "submissions": 7262,
       "reportedRate": 31.1,
-      "scope": "Main Research Track",
+      "scope": "主会研究全文（Main Research Track）",
       "note": "2024-05-07 官方新闻稿列出 7262 research papers submitted、2260 accepted；采用该快照，不混用其他平台总量。",
       "sources": [
         {
@@ -440,7 +458,7 @@
       "accepted": 3704,
       "submissions": 11603,
       "reportedRate": 32,
-      "scope": "Main Research Track",
+      "scope": "主会研究全文（Main Research Track）",
       "note": "官方 Fact Sheet 列出 11603 submissions、3704 accepted；官方取整为 32%。该文件元信息含 draft，但由官方站点公开。Blogpost / Workshop 不计入。",
       "sources": [
         {
@@ -457,7 +475,7 @@
       "accepted": 1184,
       "submissions": 5513,
       "reportedRate": 21.5,
-      "scope": "Main Research Track",
+      "scope": "主会研究全文（Main Research Track）",
       "note": "采用 RIKEN 同期报道中的 1184 录取与 5513 投稿。该来源为参会研究机构报道；未取得主办方精确总量报告，分母的具体排除方式未说明。",
       "sources": [
         {
@@ -474,7 +492,7 @@
       "accepted": 1235,
       "submissions": 5630,
       "reportedRate": 21.9,
-      "scope": "Main Research Track",
+      "scope": "主会研究全文（Main Research Track）",
       "note": "清华同期报道援引 ICML 官网，列出 1235 / 5630。采用录取决定数量，最终论文集可能少数撤回；分母的具体排除方式未说明。",
       "sources": [
         {
@@ -491,7 +509,7 @@
       "accepted": 1827,
       "submissions": 6538,
       "reportedRate": 27.9,
-      "scope": "Main Research Track",
+      "scope": "主会研究全文（Main Research Track）",
       "note": "香港中文大学（深圳）同期报道列出 1827 录取 / 6538 投稿；该来源为参会机构报道，分母的具体排除方式未说明。",
       "sources": [
         {
@@ -508,7 +526,7 @@
       "accepted": 2534,
       "submissions": 9187,
       "reportedRate": null,
-      "scope": "Main Research Track",
+      "scope": "主会研究全文（Main Research Track）",
       "note": "研究轨推导值。程序主席通知邮件明确写总量 9473 投稿、2609 录取，包含 Position 轨的 286 投稿与 75 录取。故研究轨分母 = 9473−286 = 9187，录取 = 2609−75 = 2534。原总量排除 desk reject。来源是主席邮件的研究者上传存档，部分访问需 OpenReview 验证；官方 Fact Sheet 仅粗略报 over 2600、27.5%，未单列研究轨精确数。",
       "sources": [
         {
@@ -530,7 +548,7 @@
       "accepted": 3260,
       "submissions": 12107,
       "reportedRate": 26.9,
-      "scope": "Main Research Track",
+      "scope": "主会研究全文（Main Research Track）",
       "note": "官方 Fact Sheet 确认主轨 3260、约 27%；RIKEN 同期报道给出分母 12107 与 26.9%。独立的 73 篇 Position Papers 不计入。分母的具体排除方式未说明。",
       "sources": [
         {
@@ -552,7 +570,7 @@
       "accepted": 2334,
       "submissions": 9122,
       "reportedRate": 25.6,
-      "scope": "Main Research Track",
+      "scope": "主会研究全文（Main Research Track）",
       "note": "官方 2022 Fact Sheet 的 2021 对照数据列出 2334 / 9122。独立 Datasets & Benchmarks 不计入；摘要投稿 11292 不是本文分母。",
       "sources": [
         {
@@ -569,7 +587,7 @@
       "accepted": 2672,
       "submissions": 10411,
       "reportedRate": 25.6,
-      "scope": "Main Research Track",
+      "scope": "主会研究全文（Main Research Track）",
       "note": "录取数 2672 来自大会主席官方 highlights；分母 10411 来自官方 2023 Ethics Review 对照表。该年 Fact Sheet 的 2905 为混合总量且有不一致数字，故不采用。D&B 与 Journal Showcase 不计入。",
       "sources": [
         {
@@ -591,7 +609,7 @@
       "accepted": 3218,
       "submissions": 12343,
       "reportedRate": 26.1,
-      "scope": "Main Research Track",
+      "scope": "主会研究全文（Main Research Track）",
       "note": "官方 Fact Sheet 单列 main track 3218 录取 / 12343 投稿。D&B 的 322 / 987 为独立轨，不计入。采用 Fact Sheet 的统计快照，而非早期 ethics 表的 12345。",
       "sources": [
         {
@@ -608,7 +626,7 @@
       "accepted": 4037,
       "submissions": 15671,
       "reportedRate": 25.8,
-      "scope": "Main Research Track",
+      "scope": "主会研究全文（Main Research Track）",
       "note": "官方 Fact Sheet 单列 main track 4037 / 15671。Datasets & Benchmarks 的 460 / 1820 不计入；4497 是两个轨道的合计。",
       "sources": [
         {
@@ -625,7 +643,7 @@
       "accepted": 5290,
       "submissions": 21575,
       "reportedRate": 24.52,
-      "scope": "Main Research Track",
+      "scope": "主会研究全文（Main Research Track）",
       "note": "程序主席官方回顾列出 21575 valid submissions、5290 accepted。该行仅 Main Program，不含 Datasets & Benchmarks 或 Position 轨。",
       "sources": [
         {
@@ -637,40 +655,26 @@
       "verifiedAt": "2026-10-20"
     },
     {
-      "conference": "ACL",
-      "year": 2026,
-      "accepted": 2296,
-      "submissions": 12148,
-      "reportedRate": 18.9,
-      "scope": "主会长短论文，不含 Findings",
-      "note": "官方主席序言统计：2296 主会录取，2163 Findings；分母 12148 为 October 2025 ARR 首选 ACL 的 1630 与 January 2026 ARR 的 10518 唯一投稿池之和，实际 committed 6564。序言讨论了 camera-ready 引用核验后超过100篇撤销录取，采用该正式序言快照，不混用早期通知2308或汇总站2297。",
-      "displayNote": "采用官方主席序言统计。",
-      "sources": [
-        {
-          "title": "程序主席序言 · PDF 第 7 页",
-          "url": "https://aclanthology.org/2026.acl-long.0.pdf#page=7",
-          "kind": "official"
-        }
-      ],
-      "verifiedAt": "2026-10-20"
-    },
-    {
       "conference": "EMNLP",
       "year": 2026,
-      "accepted": 2704,
-      "submissions": 17661,
-      "reportedRate": 15.31,
-      "scope": "主会长短论文，不含 Findings；官方 ARR 统计分母（含撤稿与 desk reject）",
-      "note": "正式论文集程序主席序言第 viii 页（PDF 第 8 页）明确主会录取 2704（2626 长文、78 短文），统计分母 17661，原报 15.31%；其中 2033 撤稿与 1422 desk reject 仍计入分母。序言按 ARR 多阶段流程汇总 February 2025 至 May 2026 周期，并另注明 May 2026 实际 committed 8642，不能用该数替代分母。Findings 2478 与受邀 CL / TACL 论文不计入主会录取。采用正式主席序言，替代早期机构报道 2719 / 17669，不推断不同快照差异原因。",
-      "displayNote": "正式主席序言：2704 主会录取；分母含撤稿与 desk reject。",
+      "accepted": 2626,
+      "submissions": 16503,
+      "reportedRate": null,
+      "scope": "主会长文（ARR 长文投稿池）",
+      "note": "第 8 页列出主会长文 2,626 篇，第 9 页 ARR 各轮次 Long 列合计 16,503 篇。分母沿用程序主席的投稿池口径，含撤稿和直接拒稿。",
       "sources": [
         {
-          "title": "官方程序主席序言 · PDF 第 8 页",
+          "title": "ACL Anthology 程序主席序言（第 8 页）",
           "url": "https://aclanthology.org/2026.emnlp-main.0.pdf#page=8",
+          "kind": "official"
+        },
+        {
+          "title": "ACL Anthology 程序主席序言（第 9 页）",
+          "url": "https://aclanthology.org/2026.emnlp-main.0.pdf#page=9",
           "kind": "official"
         }
       ],
-      "verifiedAt": "2026-11-18"
+      "verifiedAt": "2026-12-28"
     },
     {
       "conference": "AAAI",
@@ -678,7 +682,7 @@
       "accepted": 4167,
       "submissions": 23680,
       "reportedRate": 17.6,
-      "scope": "Main Technical Track",
+      "scope": "主会研究全文（Main Technical Track）",
       "note": "Paderborn / Heinz Nixdorf Institute于2026-01-19发布的参会报告明确列出 Main Technical Track 的23680进入第一阶段评审、4167录取。官方开幕幻灯片第44页仅给约17.5%，未陈述精确总量；此处采用机构报道录取快照并按整数计算17.6%，不混用特别赛道。",
       "displayNote": "主技术轨录取决定统计，机构报道核验。",
       "sources": [
@@ -701,7 +705,7 @@
       "accepted": 5355,
       "submissions": 19525,
       "reportedRate": 27.4,
-      "scope": "Main Research Track",
+      "scope": "主会研究全文（Main Research Track）",
       "note": "程序主席2026-03-31官方回顾：19525有效且格式合规投稿，779 desk reject、5042撤稿，13763获最终accept/reject决定，其中5355录取。官方27.4%的分母为19525，不用13763。后续官方 Fact Sheet列5357，为不同快照；保留主席回顾的录取决定统计。",
       "displayNote": "采用程序主席审稿流程回顾中的录取决定统计。",
       "sources": [
@@ -724,7 +728,7 @@
       "accepted": 6352,
       "submissions": 23918,
       "reportedRate": 26.6,
-      "scope": "Main Research Track",
+      "scope": "主会研究全文（Main Research Track）",
       "note": "采用官方录取通知公告统计：23918研究论文进入评审，6352录取。公告另列Position轨742/215，未并入本行。后续官方Fact Sheet报告24661投稿、6552录取，亦标为Main conference track，与录取公告存在差异且原因未明确，不推断其为跨轨道合计；保留录取通知快照，不混用。",
       "displayNote": "采用官方录取通知统计；后续统计快照存在差异，详见仓库说明。",
       "sources": [
@@ -747,7 +751,7 @@
       "accepted": 7899,
       "submissions": 30709,
       "reportedRate": 25.7,
-      "scope": "Main Research Track",
+      "scope": "主会研究全文（Main Research Track）",
       "note": "2026-12-04 程序主席回顾与官方 Fact Sheet 均列出主轨 30,709 篇有效投稿，最终议程收录 7,899 篇（7,495 篇 poster、292 篇 spotlight、112 篇 oral），占 25.7%。早期机构报道的 7,900 篇为推荐录取数。仅计主轨，排除 Evaluations & Datasets、Position 等独立轨道。",
       "displayNote": "主轨有效投稿 30,709 篇，最终议程收录 7,899 篇。早期报道的推荐录取数为 7,900 篇。",
       "sources": [
@@ -780,9 +784,9 @@
       "accepted": 5545,
       "submissions": 42024,
       "reportedRate": 13.2,
-      "scope": "Main Technical Track",
-      "note": "亚琛工业大学与华中科技大学的参会团队均报告主技术轨投稿 42,024 篇，录取 5,545 篇，录取率 13.2%。采用录取通知阶段的机构报道，不含特别赛道，最终出版数量可能不同。",
-      "displayNote": "主技术轨录取 5,545 篇。两所参会高校的报道一致，最终出版数量可能不同。",
+      "scope": "主会研究全文（Main Technical Track）",
+      "note": "西北大学参会报道明确给出主技术赛道投稿 42,024 篇、录用 5,545 篇，录用率 13.2%。亚琛工业大学与华中科技大学的数字一致。采用录用通知阶段的机构报道，排除特别赛道。",
+      "displayNote": "按主技术轨的录用通知统计，最终出版数量可能不同。",
       "sources": [
         {
           "title": "亚琛工业大学参会报告",
@@ -793,9 +797,42 @@
           "title": "华中科技大学参会报告",
           "url": "https://grid.hust.edu.cn/info/1053/3088.htm",
           "kind": "institution"
+        },
+        {
+          "title": "西北大学主技术赛道统计",
+          "url": "https://cs.nwu.edu.cn/info/1070/2439.htm",
+          "kind": "institution"
         }
       ],
-      "verifiedAt": "2026-12-26"
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "conference": "ICLR",
+      "year": 2027,
+      "accepted": 10876,
+      "submissions": 42762,
+      "reportedRate": null,
+      "scope": "主会研究全文（Main Research Track，OpenReview 公开投稿）",
+      "note": "按 2026-12-20 保存的 OpenReview 记录统计。ICLR.cc/2027/Conference 共 42,762 个独立投稿 ID。只计程序主席的 10,876 条 Accept，另有 19 条 Conditional Accept、22,056 条 Reject、7,561 篇撤稿和 2,250 篇直接拒稿。分母包含上述全部投稿。计数与首尔大学团队记录一致，尚未见大会主席汇总。",
+      "displayNote": "据 OpenReview 记录，录用数不含 19 篇有条件录用。",
+      "sources": [
+        {
+          "title": "ICLR 2027 主会投稿规则",
+          "url": "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+          "kind": "official"
+        },
+        {
+          "title": "OpenReview 主会投稿与决定存档（submissions 和 notes）",
+          "url": "https://huggingface.co/datasets/nielsr/iclr-2027-reviews/tree/9327bcfeb5c759588e93a604557e80a186d9e612/data",
+          "kind": "archive"
+        },
+        {
+          "title": "首尔大学 NXC 实验室参会记录",
+          "url": "https://nxc.snu.ac.kr/publications",
+          "kind": "institution"
+        }
+      ],
+      "verifiedAt": "2026-12-28"
     },
     {
       "conference": "WWW",
@@ -803,7 +840,7 @@
       "accepted": 357,
       "submissions": 1736,
       "reportedRate": null,
-      "scope": "主研究轨；分母采用参会作者统计",
+      "scope": "主会研究全文（主研究轨，分母采用参会作者统计）",
       "note": "参会作者的 William & Mary 与 Notre Dame 高校主页一致记录 357 / 1736；未取得官方精确计数报告，desk reject 与撤稿处理未说明。中山大学同期参会报告记 355，不将 357 称为最终出版数量。",
       "sources": [
         {
@@ -826,7 +863,7 @@
       "accepted": 323,
       "submissions": 1822,
       "reportedRate": 17.7,
-      "scope": "主研究轨；有效投稿，不含 Special Track",
+      "scope": "主会研究全文（主研究轨，有效投稿，不含 Special Track）",
       "note": "上海科技大学参会团队记有效投稿 1822、录取 323；官方 Newsletter #6 确认主研究轨总计 323 与 17.7%。Special Track 41 另列。Newsletter 分主题明细与明确总计有差异，采用总计并用高校公告交叉核实。",
       "sources": [
         {
@@ -848,7 +885,7 @@
       "accepted": 365,
       "submissions": 1900,
       "reportedRate": null,
-      "scope": "Regular Paper 主研究轨",
+      "scope": "主会研究全文（Regular Paper 主研究轨）",
       "note": "天津大学 2023-05-08 参会团队公告明确 1900 投稿、365 篇 Regular Paper 录取。未说明 desk reject 与撤稿处理方式，采用其统计分母，不纳入其他独立轨道。",
       "sources": [
         {
@@ -865,7 +902,7 @@
       "accepted": 405,
       "submissions": 2008,
       "reportedRate": 20.2,
-      "scope": "十个主研究主题轨；有效投稿",
+      "scope": "主会研究全文（十个主研究主题轨，有效投稿）",
       "note": "官方 Newsletter #5 明确十个主研究主题轨合计 2008 有效投稿、405 录取。Industry 52 与 Web4Good 23 另列，不与研究轨合并。",
       "sources": [
         {
@@ -882,7 +919,7 @@
       "accepted": 409,
       "submissions": 2062,
       "reportedRate": null,
-      "scope": "主研究轨；剔除 desk reject 后送审论文",
+      "scope": "主会研究全文（主研究轨，剔除 desk reject 后送审论文）",
       "note": "官方论文集主席序言第 3 与第 5 页：原始完整投稿 2500，剔除 desk reject 后送审 2062，录取 409。155 篇 oral 为录取子集，4 篇受邀 TWEB 论文另列。程序主席个人总结原始投稿为 2496，采用正式序言送审分母。",
       "sources": [
         {
@@ -900,7 +937,7 @@
       "accepted": 676,
       "submissions": 3370,
       "reportedRate": 20.1,
-      "scope": "主研究轨；完整投稿，包含 desk reject",
+      "scope": "主会研究全文（主研究轨，完整投稿，包含 desk reject）",
       "note": "原始论文集程序主席序言第 5 页（HSE 大学存档）明确 4213 摘要、3370 完整投稿、desk reject 后 3112 送审、676 录取，原报 20.1%。320 篇 oral 是 676 子集，4 篇受邀 TWEB 另列。3370 包含 desk reject，与 2025 送审分母不同。",
       "sources": [
         {
@@ -916,19 +953,24 @@
       "conference": "CVPR",
       "year": 2021,
       "accepted": 1661,
-      "submissions": 7093,
-      "reportedRate": 23.6,
-      "scope": "主会议；参会作者资料统计",
-      "note": "UC Merced 参会作者 Miguel Á. Carreira-Perpiñán 简历明确列 1661 / 7093，但印出的 23.6% 与整数不符；页面统一按数量计算为 23.42%。另有 7039 有效送审分母与早期其他快照，不能混用。官方 IEEE 主席前言全文未能直接读取，因此不标官方全文核实。",
+      "submissions": 7039,
+      "reportedRate": 23.5,
+      "scope": "主会研究全文（有效投稿）",
+      "note": "中国计算机学会《顶会观察》第 23 页列出有效投稿 7,039 篇、录用 1,661 篇，原报约 23.5%，据整数重算为 23.6%。此前参会作者简历所列的 7,093 与其百分比不符，保留链接以便核对。",
       "sources": [
+        {
+          "title": "中国计算机学会《顶会观察》（PDF 第 23 页）",
+          "url": "https://tc.ccf.org.cn/upload/resources/file/2021/09/27/171509.pdf#page=23",
+          "kind": "institution"
+        },
         {
           "title": "UC Merced · 参会作者统计",
           "url": "https://faculty.ucmerced.edu/mcarreira-perpinan/cv.pdf",
           "kind": "institution"
         }
       ],
-      "verifiedAt": "2026-10-20",
-      "displayNote": "采用高校参会作者统计；百分比按整数计算，与资料原报率略有差异。"
+      "verifiedAt": "2026-12-28",
+      "displayNote": "按同期报告的有效投稿数计算。"
     },
     {
       "conference": "CVPR",
@@ -936,7 +978,7 @@
       "accepted": 2064,
       "submissions": 8161,
       "reportedRate": 25.3,
-      "scope": "主会议；官方开幕统计",
+      "scope": "主会研究全文（主会议，官方开幕统计）",
       "note": "官方主席开幕报告第 8 页 CVPR 2022 in Numbers 列 8161 投稿与 2064 录取；第 19 页再次明确 2064、25.3%。早期推荐录取 2067 与节目册 2063 属于其他快照，不混用。",
       "sources": [
         {
@@ -953,7 +995,7 @@
       "accepted": 2359,
       "submissions": 9155,
       "reportedRate": 25.8,
-      "scope": "主会议；官方统计页",
+      "scope": "主会研究全文（主会议，官方统计页）",
       "note": "官方 CVPR 2023 Statistics 明确 9155 投稿、2359 录取、25.8%。采用官方会议统计而非部分汇总网站的 2360；oral 与 highlight 等展示形式属于录取子集。",
       "sources": [
         {
@@ -975,7 +1017,7 @@
       "accepted": 2719,
       "submissions": 11532,
       "reportedRate": 23.6,
-      "scope": "主会议研究论文",
+      "scope": "主会研究全文（主会议研究论文）",
       "note": "官方 2024-06-26 闭幕新闻稿明确 11532 投稿、2719 录取、23.6%。采用主会研究论文统计，不纳入 Workshop；oral 为已录取论文的子集，不重复累加。",
       "sources": [
         {
@@ -992,7 +1034,7 @@
       "accepted": 2878,
       "submissions": 13008,
       "reportedRate": 22.1,
-      "scope": "主会议；有效投稿",
+      "scope": "主会研究全文（主会议，有效投稿）",
       "note": "官方节目册第 3 页大会及程序主席致辞明确主会 13008 有效投稿、2878 录取、22.1%。虽然 PDF 名称为 Workshops / Tutorials，其主席致辞统计的是主会议。96 oral 与 387 highlights 均为 2878 内部子集。",
       "sources": [
         {
@@ -1009,7 +1051,7 @@
       "accepted": 4089,
       "submissions": 16092,
       "reportedRate": 25.4,
-      "scope": "主会议；有效投稿，不含 Findings 与 Workshop",
+      "scope": "主会研究全文（主会议，有效投稿，不含 Findings 与 Workshop）",
       "note": "官方 2026-06-22 闭幕新闻稿明确 16092 投稿、4089 篇录取论文展示，主席致辞亦记 4089 / 16092、25.4%。采用最终官方快照而非早期 4090。141 oral 与 578 highlights 是内部子集；Findings workshop 不计入主会。",
       "sources": [
         {
@@ -1031,7 +1073,7 @@
       "accepted": 1612,
       "submissions": 6152,
       "reportedRate": 26.2,
-      "scope": "主会议；官方后续回顾统计",
+      "scope": "主会研究全文（主会议，官方后续回顾统计）",
       "note": "ECCV 2024 官方开幕幻灯片第 23 页历史图记录 ICCV 2021 为 6152 投稿、1612 录取。同期录取通知阶段的中国人民大学报道为 1617 / 6236，属于另一统计快照；不混合分子分母。",
       "sources": [
         {
@@ -1054,7 +1096,7 @@
       "accepted": 2160,
       "submissions": 8260,
       "reportedRate": 26.15,
-      "scope": "主会议；完整投稿",
+      "scope": "主会研究全文（主会议，完整投稿）",
       "note": "官方 Program Overview 列 8260 投稿、其中 8088 分配评审、2160 录取，并报 26.15%。采用与官方录取率一致的总投稿分母 8260。开幕报告及后续回顾另有 2161，采用 Program Overview 统计快照。",
       "sources": [
         {
@@ -1072,7 +1114,7 @@
       "accepted": 2701,
       "submissions": 11239,
       "reportedRate": 24.0,
-      "scope": "主会议；有效投稿",
+      "scope": "主会研究全文（主会议，有效投稿）",
       "note": "官方主会议 Program Guide 第 3 页主席致辞记 11239 有效投稿与 2701 录取，原报 24%。部分汇总网站为 2698，采用官方主席致辞，不推断差异原因。",
       "sources": [
         {
@@ -1089,7 +1131,7 @@
       "accepted": 1645,
       "submissions": 5804,
       "reportedRate": null,
-      "scope": "主会议；排除 desk reject 和撤稿后的有效投稿",
+      "scope": "主会研究全文（主会议，排除 desk reject 和撤稿后的有效投稿）",
       "note": "官方 Program Guide 主席致辞记初始投稿 6773，desk reject 846，后续撤稿后有效投稿 5804，录取 1645（包含 157 oral）。Springer 出版社独立确认 1645 / 5804。ECCV 2024 历史图的 1488 仅为非 oral 子集，不是总录取数。",
       "sources": [
         {
@@ -1112,7 +1154,7 @@
       "accepted": 2387,
       "submissions": 8585,
       "reportedRate": 27.9,
-      "scope": "主会议；有效投稿",
+      "scope": "主会研究全文（主会议，有效投稿）",
       "note": "官方开幕幻灯片第 22 页 Papers 列 8585 有效投稿与 2387 录取，写 27.9%；同文件第 23 页历史图为 27.8%。页面统一按整数计算，得到 27.80%，不直接照抄相矛盾的百分比。",
       "sources": [
         {
@@ -1129,7 +1171,7 @@
       "accepted": 2834,
       "submissions": 10473,
       "reportedRate": null,
-      "scope": "主会议；出版社正式论文集统计",
+      "scope": "主会研究全文（主会议，出版社正式论文集统计）",
       "note": "Springer 2026 年 9 月正式论文集 About this book 明确从 10473 投稿中选出 2834 篇。NTT 2026-09-11 等初期参会报道为 2883 / 10473；采用官方出版社最终论文集统计，不推断相差 49 篇的原因。",
       "sources": [
         {
