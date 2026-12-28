@@ -2,33 +2,10 @@
   "schemaVersion": 2,
   "updatedAt": "2026-12-28",
   "window": {
-    "start": 2021,
+    "start": 2022,
     "end": 2027,
     "pending": ["ACL", "EMNLP", "ICML", "NeurIPS", "WWW", "CVPR", "ICCV"],
     "unavailable": [
-      {
-        "conference": "AAAI",
-        "year": 2021,
-        "reason": "参会机构报道未明确区分主技术轨与特别轨。分轨论文集可以核实出版篇数，无法确认主技术轨对应的投稿分母。",
-        "sources": [
-          {
-            "title": "USC Viterbi 参会机构报告",
-            "url": "https://viterbischool.usc.edu/news/2021/02/usc-at-aaai-21-algorithmic-fairness-electoral-college-strategy-de-biasing-machine-learning/",
-            "kind": "institution"
-          },
-          {
-            "title": "AAAI Press 分轨论文集",
-            "url": "https://aaai.org/proceeding/aaai-35-2021/",
-            "kind": "official"
-          },
-          {
-            "title": "AAAI 2021 录用名单（含分轨信息）",
-            "url": "https://aaai.org/wp-content/uploads/2023/01/AAAI-21_Accepted-Paper-List.Main_.Technical.Track_.pdf",
-            "kind": "official"
-          }
-        ],
-        "verifiedAt": "2026-12-28"
-      },
       {
         "conference": "AAAI",
         "year": 2022,
@@ -211,7 +188,6 @@
       "color": "#328f9f",
       "name": "IEEE/CVF International Conference on Computer Vision",
       "eventYears": [
-        2021,
         2023,
         2025,
         2027
@@ -242,28 +218,6 @@
   "records": [
     {
       "conference": "ACL",
-      "year": 2021,
-      "accepted": 571,
-      "submissions": 2327,
-      "reportedRate": 24.5,
-      "scope": "主会长文（完整投稿）",
-      "note": "ACL-IJCNLP 程序主席报告第 17 页表 1 的 Long 行列出 2,327 篇长文投稿，主会录取 571 篇。",
-      "sources": [
-        {
-          "title": "ACL-IJCNLP 2021 程序主席报告（表 1）",
-          "url": "https://www.aclweb.org/adminwiki/images/0/04/ACL-IJCNLP_2021_Program_Chair_Report.pdf#page=17",
-          "kind": "official"
-        },
-        {
-          "title": "ACL Anthology 程序主席序言（第 6 页）",
-          "url": "https://aclanthology.org/2021.acl-long.0.pdf#page=6",
-          "kind": "official"
-        }
-      ],
-      "verifiedAt": "2026-12-28"
-    },
-    {
-      "conference": "ACL",
       "year": 2023,
       "accepted": 910,
       "submissions": 3872,
@@ -274,28 +228,6 @@
         {
           "title": "ACL Anthology 程序主席序言（第 10 页）",
           "url": "https://aclanthology.org/2023.acl-long.0.pdf#page=10",
-          "kind": "official"
-        }
-      ],
-      "verifiedAt": "2026-12-28"
-    },
-    {
-      "conference": "EMNLP",
-      "year": 2021,
-      "accepted": 650,
-      "submissions": 2540,
-      "reportedRate": 25.6,
-      "scope": "主会长文（常规送审）",
-      "note": "采用程序主席主会统计表的 Long 列。2,540 篇送审，口头报告 249 篇、海报 401 篇。第 6 页另列的 ARR 试点不在这张表内，分子和分母均未计入。",
-      "sources": [
-        {
-          "title": "ACL Anthology 程序主席序言（第 5 页）",
-          "url": "https://aclanthology.org/2021.emnlp-main.0.pdf#page=5",
-          "kind": "official"
-        },
-        {
-          "title": "ACL Anthology 程序主席序言（第 6 页）",
-          "url": "https://aclanthology.org/2021.emnlp-main.0.pdf#page=6",
           "kind": "official"
         }
       ],
@@ -381,28 +313,6 @@
     },
     {
       "conference": "ICLR",
-      "year": 2021,
-      "accepted": 860,
-      "submissions": 2997,
-      "reportedRate": 28.7,
-      "scope": "主会研究全文（Main Research Track）",
-      "note": "程序主席录取公告列出 2997 full submissions、860 accepted。后来官方 Fact Sheet 的总投稿为 3014，属于不同快照，此处保留决定公告分母。Oral / Spotlight 为录取论文子集，不累加。",
-      "sources": [
-        {
-          "title": "ICLR 程序主席录取公告",
-          "url": "https://iclr-conf.medium.com/the-iclr-2021-reviewing-process-and-accepted-papers-7dc65002668e",
-          "kind": "official"
-        },
-        {
-          "title": "官方 2021 Fact Sheet（不同快照）",
-          "url": "https://iclr.cc/media/Press/ICLR_2021_Fact_Sheet.pdf",
-          "kind": "official"
-        }
-      ],
-      "verifiedAt": "2026-10-20"
-    },
-    {
-      "conference": "ICLR",
       "year": 2022,
       "accepted": 1095,
       "submissions": 3391,
@@ -465,23 +375,6 @@
           "title": "ICLR 官方 Fact Sheet",
           "url": "https://media.iclr.cc/Conferences/ICLR2025/ICLR2025_Fact_Sheet.pdf",
           "kind": "official"
-        }
-      ],
-      "verifiedAt": "2026-10-20"
-    },
-    {
-      "conference": "ICML",
-      "year": 2021,
-      "accepted": 1184,
-      "submissions": 5513,
-      "reportedRate": 21.5,
-      "scope": "主会研究全文（Main Research Track）",
-      "note": "采用 RIKEN 同期报道中的 1184 录取与 5513 投稿。该来源为参会研究机构报道；未取得主办方精确总量报告，分母的具体排除方式未说明。",
-      "sources": [
-        {
-          "title": "RIKEN AIP 参会机构报告",
-          "url": "https://aip.riken.jp/news/202105_icml/",
-          "kind": "institution"
         }
       ],
       "verifiedAt": "2026-10-20"
@@ -560,23 +453,6 @@
           "title": "RIKEN AIP 参会机构报告（含分母）",
           "url": "https://aip.riken.jp/news/icml2025/",
           "kind": "institution"
-        }
-      ],
-      "verifiedAt": "2026-10-20"
-    },
-    {
-      "conference": "NeurIPS",
-      "year": 2021,
-      "accepted": 2334,
-      "submissions": 9122,
-      "reportedRate": 25.6,
-      "scope": "主会研究全文（Main Research Track）",
-      "note": "官方 2022 Fact Sheet 的 2021 对照数据列出 2334 / 9122。独立 Datasets & Benchmarks 不计入；摘要投稿 11292 不是本文分母。",
-      "sources": [
-        {
-          "title": "官方 Fact Sheet · 2021 对照统计",
-          "url": "https://media.neurips.cc/Conferences/NeurIPS2022/NeurIPS_2022_Fact_Sheet.pdf#page=3",
-          "kind": "official"
         }
       ],
       "verifiedAt": "2026-10-20"
@@ -836,29 +712,6 @@
     },
     {
       "conference": "WWW",
-      "year": 2021,
-      "accepted": 357,
-      "submissions": 1736,
-      "reportedRate": null,
-      "scope": "主会研究全文（主研究轨，分母采用参会作者统计）",
-      "note": "参会作者的 William & Mary 与 Notre Dame 高校主页一致记录 357 / 1736；未取得官方精确计数报告，desk reject 与撤稿处理未说明。中山大学同期参会报告记 355，不将 357 称为最终出版数量。",
-      "sources": [
-        {
-          "title": "William & Mary · 参会作者统计",
-          "url": "https://yhe15.people.wm.edu/publication.html",
-          "kind": "institution"
-        },
-        {
-          "title": "Notre Dame · 参会实验室统计",
-          "url": "https://sites.nd.edu/xiangliang-zhang/pub-year/",
-          "kind": "institution"
-        }
-      ],
-      "verifiedAt": "2026-10-20",
-      "displayNote": "采用参会作者统计；分母处理未说明，其他同期报道有不同录取快照。"
-    },
-    {
-      "conference": "WWW",
       "year": 2022,
       "accepted": 323,
       "submissions": 1822,
@@ -948,29 +801,6 @@
       ],
       "verifiedAt": "2026-10-20",
       "displayNote": "完整投稿 3,370；其中 3,112 篇送审。"
-    },
-    {
-      "conference": "CVPR",
-      "year": 2021,
-      "accepted": 1661,
-      "submissions": 7039,
-      "reportedRate": 23.5,
-      "scope": "主会研究全文（有效投稿）",
-      "note": "中国计算机学会《顶会观察》第 23 页列出有效投稿 7,039 篇、录用 1,661 篇，原报约 23.5%，据整数重算为 23.6%。此前参会作者简历所列的 7,093 与其百分比不符，保留链接以便核对。",
-      "sources": [
-        {
-          "title": "中国计算机学会《顶会观察》（PDF 第 23 页）",
-          "url": "https://tc.ccf.org.cn/upload/resources/file/2021/09/27/171509.pdf#page=23",
-          "kind": "institution"
-        },
-        {
-          "title": "UC Merced · 参会作者统计",
-          "url": "https://faculty.ucmerced.edu/mcarreira-perpinan/cv.pdf",
-          "kind": "institution"
-        }
-      ],
-      "verifiedAt": "2026-12-28",
-      "displayNote": "按同期报告的有效投稿数计算。"
     },
     {
       "conference": "CVPR",
@@ -1066,29 +896,6 @@
         }
       ],
       "verifiedAt": "2026-10-20"
-    },
-    {
-      "conference": "ICCV",
-      "year": 2021,
-      "accepted": 1612,
-      "submissions": 6152,
-      "reportedRate": 26.2,
-      "scope": "主会研究全文（主会议，官方后续回顾统计）",
-      "note": "ECCV 2024 官方开幕幻灯片第 23 页历史图记录 ICCV 2021 为 6152 投稿、1612 录取。同期录取通知阶段的中国人民大学报道为 1617 / 6236，属于另一统计快照；不混合分子分母。",
-      "sources": [
-        {
-          "title": "官方历史统计 · ECCV 2024 开幕报告",
-          "url": "https://eccv2024.ecva.net/media/eccv-2024/Slides/2822.pdf#page=23",
-          "kind": "official"
-        },
-        {
-          "title": "中国人民大学 · 同期录取快照",
-          "url": "https://ai.ruc.edu.cn/xwgg/xyxw/5e218b1c59d743e1b09e5e32c01f5d06.htm",
-          "kind": "institution"
-        }
-      ],
-      "verifiedAt": "2026-10-20",
-      "displayNote": "采用官方后续回顾快照；与录取通知阶段统计不同。"
     },
     {
       "conference": "ICCV",
