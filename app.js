@@ -1,4 +1,4 @@
-import { deadlineWindow, renderTimeline } from './timeline.mjs?v=charts-deadlines';
+import { deadlineWindow, renderTimeline } from './timeline.mjs?v=tokyo';
 
 const $ = (id) => document.getElementById(id);
 const number = (n) => n.toLocaleString('en-US');
@@ -112,9 +112,8 @@ function renderCharts(){
   renderDeadlines();
 }
 function renderDeadlines(now = new Date()){
-  const today = new Intl.DateTimeFormat('sv-SE').format(now);
   if (!deadlines) return;
-  const { rows, endDate } = deadlineWindow(deadlines.records, today, now);
+  const { rows, today, endDate } = deadlineWindow(deadlines.records, now);
   renderTimeline($('deadline-timeline'), rows, selected, { today, endDate });
 }
 async function loadDeadlines() {
